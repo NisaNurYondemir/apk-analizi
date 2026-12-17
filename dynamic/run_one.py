@@ -22,6 +22,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import subprocess
 import queue
 import re
@@ -257,7 +258,7 @@ def restart_from_snapshot(adb: Adb) -> None:
         log("emülatör kapanmadı, süreç zorla sonlandırıldı")
     time.sleep(5)
     _adb_devices_out()
-    exe = Path(os.environ.get("LOCALAPPDATA", "")) / "Android" / "Sdk" / "emulator" / "emulator.exe"
+    exe = Path(os.environ.get("BMT_EMULATOR") or Path(os.environ.get("LOCALAPPDATA", "")) / "Android" / "Sdk" / "emulator" / "emulator.exe")
     port = adb.serial.split("-")[-1]
     subprocess.Popen([str(exe), "-avd", avd, "-port", port, "-gpu", gpu, "-no-audio", "-read-only",
                       "-snapshot", "clean", "-no-snapshot-save", "-no-boot-anim"],
@@ -283,7 +284,7 @@ def cold_reset(adb: Adb, meta: dict) -> None:
         if adb.serial not in subprocess.run(["adb", "devices"], capture_output=True, text=True).stdout:
             break
         time.sleep(1)
-    exe = Path(os.environ.get("LOCALAPPDATA", "")) / "Android" / "Sdk" / "emulator" / "emulator.exe"
+    exe = Path(os.environ.get("BMT_EMULATOR") or Path(os.environ.get("LOCALAPPDATA", "")) / "Android" / "Sdk" / "emulator" / "emulator.exe")
     port = adb.serial.split("-")[-1]
     subprocess.Popen([str(exe), "-avd", avd, "-port", port, "-gpu", gpu, "-no-audio",
                       "-wipe-data", "-no-snapshot", "-no-boot-anim"],
@@ -1341,6 +1342,18 @@ def main() -> None:
 
             sha = min(pending, key=prio)[0]  # min kararlı: aynı öncelikte liste sırası korunur
             attempted.add(sha)
+            # İki emülatör aynı kuyruğu paylaşır: APK'yı önce sahiplen (atomik dosya oluşturma).
+            # Başka bir seri numarasının sahiplendiği APK atlanır; kendi sahiplendiği (yeniden başlatma) sürer.
+            claims = out_root / "_claims"
+            claims.mkdir(parents=True, exist_ok=True)
+            cf = claims / sha
+            try:
+                fd = os.open(str(cf), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, args.serial.encode())
+                os.close(fd)
+            except FileExistsError:
+                if cf.read_text(errors="replace").strip() != args.serial:
+                    continue
             n += 1
             run_target(n, f"takip, {len(pending)} bekliyor", sha)
     else:
