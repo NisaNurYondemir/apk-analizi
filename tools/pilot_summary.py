@@ -61,7 +61,7 @@ def main():
              "monkey": " ".join(f"{k}:{round(100 * v / tot)}%" for k, v in sorted(md.items(), key=lambda x: -x[1])),
              "n_events": sum(md.values()), "fg_oran": fg.get("ratio"), "relaunch": fg.get("relaunches"),
              "acc": tflag("accessibility"), "nls": tflag("notification_listener"), "smsrole": tflag("sms_role"),
-             "sms": "".join("✓" if tr.get(k, {}).get("applied") else "✗" for k in ("sms1", "sms2", "sms3")),
+             "sms": "".join("+" if tr.get(k, {}).get("applied") else "x" for k in ("sms1", "sms2", "sms3")),
              "call": tflag("call"), "bcast": tflag("broadcasts"),
              "port_blk": m.get("port_block_total"),
              "cap3000": sum(bool(x.get("first_cap_reached")) for x in m.get("snapshots", [])),

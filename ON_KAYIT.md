@@ -109,4 +109,8 @@ McNemar ile p<0,05 artar VE (ii) yalnız-D AUC farkının (v2(b) − v1) %95 GA'
   doğrulandı; alıcı tarafta `isil_apkpure_manifest.csv` ve `isil_apk_listesi.csv` ile doğrulanır, eksik/uyuşmayan
   dosyalar §4'e göre Nisa'nın kuyruğuna taşınır. Makineler arası APK dağıtımı değişmedi (takas önerisi uygulanmadı).
   Malware flash diske konmadı; her iki makineye yalnız MalwareBazaar'dan SHA-256 ile gelir.
-- (pilot sonrası kapatılan değişiklikler buraya yazılır)
+- 2026-12-18 ~00:40 Pilot (6 APK, runs_v2_pilot/, ana analize girmez): 6/6 ok, çökme yok, koşu 208–217 sn (v1 medyan 204).
+  Hiçbir değişiklik kapatılmadı. Gözlemler (ayar değiştirilmedi, raporda sınırlılık): başlatıcı aktivitesi olmayan malware'de
+  Monkey çalışamıyor, v1'deki dokunma döngüsü kullanılıyor; SMS tetikleyicisi sistem klavyesinin tenor.com trafiğini
+  doğuruyor ve tüm APK'larda D1_net'e +1 ekleyebiliyor (whitelist dondurulduğu için eklenmedi); kontrol APK'sı v2(b)'de
+  yüksek D1/D4 veriyor (v1 tabanı aynı kontrol koşularından çıkarıldığı için v1'de 0'dı).
