@@ -1,0 +1,284 @@
+sha256,role,stage,cls,source,family,package,versionCode,versionName,download
+2113d39e936e92d387a2902ad112e3cb01bc66ef301e199a03e8d644bab61b1e,bridge,1,malware,malwarebazaar,Joker,com.beauty.pro4k.hdcamera,25,1.0.3,MalwareBazaar: get_file sha256_hash
+810926f89430144fd258ed4a95f1d77215f657a4e7dac2ce0c410bcffbdca99e,bridge,1,malware,malwarebazaar,Hydra,com.pkuanumwk.vxoygooio,1,1.0,MalwareBazaar: get_file sha256_hash
+392272ef515d2f60f2c058675d637bf63a265800b8e4613ed9f72eeb8ebb323d,bridge,1,malware,malwarebazaar,Anubis,com.eksctm.android,1,3.1.5,MalwareBazaar: get_file sha256_hash
+03465c636033c973525976da249843d3529fd26b20b07870e196e9488cdf15d5,bridge,1,benign,fdroid,,cxa.lineswallpaper,14,1.6,https://f-droid.org/repo/cxa.lineswallpaper_14.apk
+749b704b38bc74f960ec738cc423ba558984840364550724732e80d349dc3f3f,bridge,1,benign,fdroid,,org.gdroid.gdroid,21000,0.21.0,https://f-droid.org/repo/org.gdroid.gdroid_21000.apk
+6f3b0034f797ea23e1e038a55584c5199fb625d4efcbba078aa511c4630dd5ee,bridge,1,benign,fdroid,,de.szalkowski.activitylauncher,20502,2.5.1,https://f-droid.org/repo/de.szalkowski.activitylauncher_20502.apk
+6aefc2c4727ce80f03867f356df462f1a1ce21c72801b877fdb95e67cd00d6a4,main,1,malware,malwarebazaar,SharkBot,com.guksydvbflaqtwqg2cfuvjwxai7b.ggxfimuhpqlyzg8d2evysfqo,1,1.0,MalwareBazaar: get_file sha256_hash
+95d70821ffd59297278107de312f84b311e161a44b4f7d74b9962204b2c2fa84,main,1,benign,fdroid,,com.donnnno.arcticons.you,1580,15.4.7,https://f-droid.org/repo/com.donnnno.arcticons.you_1580.apk
+ea07019de92f3ccc04e2094a39a77e9c17ad9aaa7f8b60c1532fa58db53b2f4c,main,1,malware,malwarebazaar,Triada,com.futuristic.msg,999999999,2.24.24.79,MalwareBazaar: get_file sha256_hash
+4c4e31930f968cc4ee5bc5dac9c1aad8cfba626d60e2ce6d5aac541da25a8701,main,1,benign,apkpure,,com.brave.browser,429905700,1.99.57,isil_apkpure/ (bulut sürücü); 20 split
+3853c41d87d5aa64abe9a52cd1b1fb5e6abada57a06289c9ba9172b5036740b2,main,1,malware,malwarebazaar,Vultur,com.symantec.mobilesecurity,240708065,5.91.3.240708065,MalwareBazaar: get_file sha256_hash
+1bef8f7b7d9c1b4c4a287c7628721c1f8999e5e02a4d154fd625671aa64f6756,main,1,benign,fdroid,,com.vonglasow.michael.satstat,30600,3.6.0,https://f-droid.org/repo/com.vonglasow.michael.satstat_30600.apk
+2053504ebc97addac8d6aec85e8dbf9b522078ad2544080984489fd314e4b4ca,main,1,malware,malwarebazaar,Alien,pottery.problem.snap,1,1.0,MalwareBazaar: get_file sha256_hash
+0aae438b64068e93ddd1443c870d65435360995122fdd2d550944a5ba4e8765d,main,1,benign,apkpure,,com.coffeebeanventures.easyvoicerecorder,342940101,2.9.4,isil_apkpure/ (bulut sürücü); 2 split
+0a2f1bdec6df99d0de397ffdd63f1c89341b7bd53fa4dd5868e567109fdd507f,main,1,malware,malwarebazaar,Octo,com.portnight,7,,MalwareBazaar: get_file sha256_hash
+ffda0d9cb0b1b2aa58be9559dda891c4fa24391bc481d297a8e3d96c31f62721,main,1,benign,fdroid,,com.dozingcatsoftware.bouncy,43,1.16.0,https://f-droid.org/repo/com.dozingcatsoftware.bouncy_43.apk
+7a65b831c9f781e49c47393345bbe2ffff6859a608b9a5413d7f3b76683ff178,main,1,malware,malwarebazaar,Cerberus,bamboo.orbit.notable,1,1.0,MalwareBazaar: get_file sha256_hash
+4a37388e7d8d01704e5abb55d48c1e12d486508d866f81ac7bd3bd89895ce24a,main,1,benign,apkpure,,com.bumble.app,4165,5.496.0,isil_apkpure/ (bulut sürücü); 19 split
+9dfb5b4ad9aac36c2d7fbb93f8668faa819cb0df16f4a55d00f1cdda89c9a6d2,main,1,malware,malwarebazaar,GodFather,com.infosoft.docutain,1,1.1.0,MalwareBazaar: get_file sha256_hash
+7e80608184f463d0837328998983beb30799d13de2d5b28dca8f76978dc8a05c,main,1,benign,fdroid,,com.ghostsq.commander,479,1.64.2b4,https://f-droid.org/repo/com.ghostsq.commander_479.apk
+cb08024c0c1f7cfdb415a84497b19df8f676e14eab59aeb92bff06b69330356e,main,1,malware,malwarebazaar,SpyMax,excluding.albuquerque.neural,45406437,45.40.64.37,MalwareBazaar: get_file sha256_hash
+b2adad88577a91e836525567fc0fa3f59bc2cf9fda79e9abe002642a74e89313,main,1,benign,apkpure,,com.soundcloud.android,385007,2026.12.02-tv-release,isil_apkpure/ (bulut sürücü); 1 split
+d26797f6bdf78aead0767daeb12866d0aeeab100763169a7245dca2aac3f7074,main,1,malware,malwarebazaar,IRATA,com.lyufo.play,20,20.0.3,MalwareBazaar: get_file sha256_hash
+23c1ad5275a5d3b07b0c024b8931333367349bfbc8527ca1eaf11c492c63518f,main,1,benign,fdroid,,com.burhanrashid52.photoediting,12,3.1.1,https://f-droid.org/repo/com.burhanrashid52.photoediting_12.apk
+dab2b724f1fe10d2f695aef2f71385be203805e9dad9d3f4da8d46079f89e979,main,1,malware,malwarebazaar,Joker,com.hdlive.wallpaper.nacey,25,25.0,MalwareBazaar: get_file sha256_hash
+923b0d4066f5fae16d88840cc4bd190788087a69f90bd23582eeed395dddfcaa,main,1,benign,apkpure,,com.truecaller,2648007,26.48.7,isil_apkpure/ (bulut sürücü); 3 split
+9d105edc4e3a53b342968fe805769342b15c3068100bcbdf22bc2e8b77f906d1,main,1,malware,malwarebazaar,BRATA,ir.shz.shzkisi,1,,MalwareBazaar: get_file sha256_hash
+f3e07347a1945ab9db44d4d1fc485b8927fc166fd781db14c8be6db5fb992c8a,main,1,benign,fdroid,,cz.jirkovsky.lukas.chmupocasi,30013,2.1.1,https://f-droid.org/repo/cz.jirkovsky.lukas.chmupocasi_30013.apk
+c7411c0daff520468c3accff4318076a66034b2d14cbae08a5d3ecec2c6ce9ed,main,1,malware,malwarebazaar,Anubis,wocwvy.czyxoxmbauu.slsa,1,1.0,MalwareBazaar: get_file sha256_hash
+0d79884020f2a09e0787282e345d7e8808826e0fb09135f620007015b30630b0,main,1,benign,fdroid,,com.nononsenseapps.notepad,72700,7.2.7,https://f-droid.org/repo/com.nononsenseapps.notepad_72700.apk
+c4290560c6776b09f188deb80d27250bddaae123c201ac29391be4aef523f48d,main,1,malware,malwarebazaar,FluBot,com.video.lizhi,1,1.5,MalwareBazaar: get_file sha256_hash
+2211e5b751634ef3681bff599b25d57f47f1593bc27aeb83273ee63a64d62e25,main,1,malware,malwarebazaar,TeaBot,com.sdfabfnf.efpkfohw,1,1.0,MalwareBazaar: get_file sha256_hash
+2c23d0efa43a5e287c9dc5efbaaf304a0397e09c4d76b6015ebe99fd62646da6,main,1,benign,fdroid,,com.iTrack.app,1,1.0,https://f-droid.org/repo/com.iTrack.app_1.apk
+692e7b0f657ac34635e0dcd633f9c73b37d0258457d161ec6dbee26820cb72dd,main,1,malware,malwarebazaar,Ermac,com.nisarexubunajo.xaroca,1,1.1,MalwareBazaar: get_file sha256_hash
+2aa38d1d52c633af7a2e0677f9adb0965a38adc2d5a4f67f5f04b3fd5edb7990,main,1,benign,fdroid,,app.agneldev.kochitransitgo,1,1.0,https://f-droid.org/repo/app.agneldev.kochitransitgo_1.apk
+5f94e59c132a7ed0e35b60146d973a728ab9f390c8291f9547cee26c56427738,main,1,malware,malwarebazaar,CraxsRAT,com.uisy.cache.installertest,116614,1.0,MalwareBazaar: get_file sha256_hash
+0d3a81da2660905306af7133cbac80aba1eeda70aa5aa63d8e26d6b57c1a6240,main,1,benign,fdroid,,app.crossword.yourealwaysbe.forkyz,8800000,88,https://f-droid.org/repo/app.crossword.yourealwaysbe.forkyz_8800000.apk
+e9109889d12f015832c3155da91f13dbe08784d553e5df41687af5bed789a9dd,main,1,malware,malwarebazaar,Hydra,com.vhrbutsu.roowdte,6,6.0,MalwareBazaar: get_file sha256_hash
+2893f3f9e352c8cf04273020882b23454a70c7c02434c5501fab1bb01ba5a8de,main,1,benign,fdroid,,org.projectmaxs.module.locationfine,2000506627,0.5.19,https://f-droid.org/repo/org.projectmaxs.module.locationfine_2000506627.apk
+bfc577ea1b9b326609d857e0c7ea4c7db5c382f86b3faeb92e9230da650b3af9,main,1,malware,malwarebazaar,AhMyth,ahmyth.mine.king.ahmyth,1,1.0,MalwareBazaar: get_file sha256_hash
+d59bc59bf0c713f185a6a838c1dfb5f8d83bdfcd710d35015e9e4b056fd59cda,main,1,benign,fdroid,,com.brentpanther.bitcoinwidget,347,8.8.2,https://f-droid.org/repo/com.brentpanther.bitcoinwidget_347.apk
+19b8bf21956aed58b1ba425824afd0e2bbb77dc9688f930360da87035c94b735,main,1,malware,malwarebazaar,Hook,com.sobleuiac.ptskggnze,1,1.0,MalwareBazaar: get_file sha256_hash
+94ae92ce67a90aee4fdb05dbe2847f5eae6a312ce5fc4a1f7799e2772b797093,main,1,benign,fdroid,,org.quantumbadger.redreader,119,1.27,https://f-droid.org/repo/org.quantumbadger.redreader_119.apk
+6cad0a9c721959e6f3c47a33dc6a3e34db3c07e4e5f2f563e4db30fe64838cd7,main,1,malware,malwarebazaar,SpyNote,bottom.vote.himself,45282597,45.28.25.97,MalwareBazaar: get_file sha256_hash
+39411dd82b0f2b274ef803f48d501fc102ab10bcb19bb7894433d17454765825,main,1,benign,fdroid,,net.sourceforge.solitaire_cg,4010,4.1,https://f-droid.org/repo/net.sourceforge.solitaire_cg_4010.apk
+1d5b2b87512ce21a691b9638b482c553594fe3dc7eb908a103e63c0c2c044d65,main,1,malware,malwarebazaar,Coper,com.since.obtain,9,9.1,MalwareBazaar: get_file sha256_hash
+88363105eea34e0e27bd99e5571f9d377b9c404c12f583189d50d6d459137ee0,main,1,benign,fdroid,,net.kourlas.voipms_sms,153,0.6.32-fdroid,https://f-droid.org/repo/net.kourlas.voipms_sms_153.apk
+de7d54276047fc457271b582a378e9599ce0b3822d4e9cb89a1260f81a3c2644,main,1,malware,malwarebazaar,Triada,com.agentpushs.jow,260176000,2.26.1.76,MalwareBazaar: get_file sha256_hash
+159b12f45eb51cbb1f428e0fbfb987eaa0a3b5d8e56490dd231c809193e31b8e,main,1,benign,fdroid,,com.utazukin.ichaival,49,1.11.0,https://f-droid.org/repo/com.utazukin.ichaival_49.apk
+26f9e19c2a82d2ed4d940c2ec535ff2aba8583ae3867502899a7790fe3628400,main,1,malware,malwarebazaar,Vultur,com.wsandroid.suite,67100027,6.7.1.27,MalwareBazaar: get_file sha256_hash
+47834a24aae3b3173b5d2b9af49152e604e978cd8e8f3c52dad42ad479325c5d,main,1,benign,fdroid,,org.ttrssreader,1982,1.98.2,https://f-droid.org/repo/org.ttrssreader_1982.apk
+39ccc5d7009aefac18891c70a16b857b98481d6f69800075e31900c4dc9ef000,main,1,malware,malwarebazaar,Alien,com.escape.glad,1,1.0,MalwareBazaar: get_file sha256_hash
+80c6f68ec94a561157ad8db4d335003d2b2c8aeba2b649ab9f446b44743fc0af,main,1,benign,fdroid,,org.secuso.privacyfriendlytodolist,103,3.4.0,https://f-droid.org/repo/org.secuso.privacyfriendlytodolist_103.apk
+ca3da13d69ce07ed9b31314f2404f9c6a2235067406b545d7b00517258cee9d6,main,1,malware,malwarebazaar,Octo,com.atlotzowj,7,7.7,MalwareBazaar: get_file sha256_hash
+09abdca43d35df17040901e3bca6d6f97cb4a90c76845d01c7ab9ab08f44d152,main,1,benign,fdroid,,superfreeze.tool.android,1001,1.1,https://f-droid.org/repo/superfreeze.tool.android_1001.apk
+4defa1f795d69d38168bffecbc19f571c61a095862713fd91cb646f344ef53c0,main,1,malware,malwarebazaar,Cerberus,com.framull.test,1,1.0,MalwareBazaar: get_file sha256_hash
+6765ca27889d91f41c05982151f47e284e831fd14124b9cd17e5031c435a2bf1,main,1,benign,fdroid,,net.kollnig.missioncontrol.fdroid,2026110101,2026.11.01-fdroid,https://f-droid.org/repo/net.kollnig.missioncontrol.fdroid_2026110101.apk
+6e0d01c4c547d235c247a6d0719f2aca2d4996ae78df4b671275914a9e3fd2d3,main,1,malware,malwarebazaar,GodFather,com.simplemobiletools.smsmessenger,1,1,MalwareBazaar: get_file sha256_hash
+94cb3336b466b02f3a90563e135f67bb5a512d3b0bf8f1fe5ac36b27deb2c65f,main,1,malware,malwarebazaar,IRATA,com.drnull.v3,1,1.0,MalwareBazaar: get_file sha256_hash
+71e874f45fa4655f14296fce13791a82f994ea9bc26699f433383f0b4d334037,main,1,benign,fdroid,,org.secuso.privacyfriendlynotes,105,2.2.2,https://f-droid.org/repo/org.secuso.privacyfriendlynotes_105.apk
+8a1a55e957f7afe3e37807008f0f1b026ca0e8f88f67c0d2381b0f825eeb5c2a,main,1,malware,malwarebazaar,Joker,com.gameschill.theLittleMermaid,14,1.3,MalwareBazaar: get_file sha256_hash
+5279425e01c552ba6cde1adc7f08f1c1f5b8f9271c2418a4ad849ee4106ee719,main,1,benign,fdroid,,org.dolphinemu.dolphinemu,42460,2603a,https://f-droid.org/repo/org.dolphinemu.dolphinemu_42460.apk
+dc215663af92d41f40f36088ec1b850b81092ea94a4a061a9ce88178daee965a,main,1,malware,malwarebazaar,Anubis,msqqqwokejyfwim.bzsotef.ftonpdptfkkfhcjxkrr,1,1.0,MalwareBazaar: get_file sha256_hash
+9bca0b7051a1da6c962b620f76cdacb3254c7f0f52642cd5a14a89c362660822,main,1,benign,fdroid,,net.gaast.giggity,771,3.0.3,https://f-droid.org/repo/net.gaast.giggity_771.apk
+831334e1e49ec7a25375562688543ee75b2b3cc7352afc019856342def52476b,main,1,malware,malwarebazaar,FluBot,com.qiyi.video,1,1.5,MalwareBazaar: get_file sha256_hash
+749b704b38bc74f960ec738cc423ba558984840364550724732e80d349dc3f3f,main,1,benign,fdroid,,org.gdroid.gdroid,21000,0.21.0,https://f-droid.org/repo/org.gdroid.gdroid_21000.apk
+554e71b4e5d2a172707b51edc8e0e22cba40858b69884e75228c12718c47e1ef,main,1,malware,malwarebazaar,TeaBot,com.lbugkgtau.iuzdlpqzr,4,3.0,MalwareBazaar: get_file sha256_hash
+7967bc32210508dc6a71494c80f04fd947a5317d7b18e01b920503d59a4a4d7c,main,1,benign,fdroid,,de.kaffeemitkoffein.imagepipe,57,0.78,https://f-droid.org/repo/de.kaffeemitkoffein.imagepipe_57.apk
+a4874ebfe480449a897f86c87a490fbc4c2276d5bad4ff92bc93e2e8ae8efc66,main,1,malware,malwarebazaar,Ermac,com.mazocexayori.kute,1,1.0,MalwareBazaar: get_file sha256_hash
+ef76d62413e4c8f2568fd015b85c199e94aff5066b5e4e83220d788dc74c2511,main,1,benign,fdroid,,com.aj.wa.contact.adder,2,1.0.1,https://f-droid.org/repo/com.aj.wa.contact.adder_2.apk
+ceb48e4b9d82b2ab7b486393048cdc78c6dfaf88799521e63677b06975f707cd,main,1,malware,malwarebazaar,Hydra,com.grand.dogla,1,,MalwareBazaar: get_file sha256_hash
+cadc45ac61c765d82216592667474e36d011c21facfc8e74ceac5affc38461ef,main,1,benign,fdroid,,com.adilhanney.ricochlime,1140003,1.14.0,https://f-droid.org/repo/com.adilhanney.ricochlime_1140003.apk
+1d000ef8d964ba22acf820debd2c24222ff34353c145d69e4266eb2cc7588ba3,main,1,malware,malwarebazaar,AhMyth,com.etechd.l3mon,1,1.0,MalwareBazaar: get_file sha256_hash
+b1a854c248ca3336afd112f8f620c5c8c44c02dd6aac5784199f9931c2377ce6,main,1,benign,fdroid,,de.marmaro.krt.ffupdater,179,81.0.0,https://f-droid.org/repo/de.marmaro.krt.ffupdater_179_f4e642b.apk
+6ca691c97ab0028ce9acade5d079289668b1d0339ad330181c84fc7e7114c509,main,1,malware,malwarebazaar,Hook,com.half.powder,1,1.0,MalwareBazaar: get_file sha256_hash
+9263061c84a33b82bf53bfe936f6fd58947e5aa6e463a0722eaf97771ef988a1,main,1,benign,fdroid,,de.ph1b.audiobook,5448011,26.12.4,https://f-droid.org/repo/de.ph1b.audiobook_5448011.apk
+fca04c73ad8c4626e4026faaac63fbe6c2a6404952e1c53d657b696480789553,main,1,malware,malwarebazaar,SpyNote,yps.eton.application,1,1.0,MalwareBazaar: get_file sha256_hash
+48ca5695243bebc59dc8d6b9c05c34238e21b8f5d4b94bbe1098ede6d6447e2d,main,1,benign,fdroid,,org.baitmooth.snow,7,1.4.5,https://f-droid.org/repo/org.baitmooth.snow_7.apk
+01edc46fab5a847895365fb4a61507e6ca955e97f5285194b5ec60ee80daa17c,main,1,malware,malwarebazaar,Coper,com.cutthousandjs,9,9.4,MalwareBazaar: get_file sha256_hash
+fd407446ef718fe38066c711c079c29d5d42b70b1293a9915940122f8e9a50ab,main,1,benign,fdroid,,de.nulide.findmydevice,46,0.17.1,https://f-droid.org/repo/de.nulide.findmydevice_46.apk
+454ffcf9ef438d5d3eee894d0b2f21326935857da76d5720a8dc0eeda8280f59,main,1,malware,malwarebazaar,Cerberus,crack.base.hawk,1,1.0,MalwareBazaar: get_file sha256_hash
+7197cc6ce9d7a1f03b1da07203609682b95db0f70138b05d849af63ad0f8b896,main,1,benign,fdroid,,jl.musicalnotes,10,2.2.2,https://f-droid.org/repo/jl.musicalnotes_10.apk
+f7d6b1764a29ffa8c1106f857b246c20ccf364d89a458b76f4973eab05a4a378,main,1,malware,malwarebazaar,IRATA,ir.shz.shzkisi,1,,MalwareBazaar: get_file sha256_hash
+3f92de4c765321d0d022a607266351cea4de1929a5eceae07b3d76b5d606716c,main,1,malware,malwarebazaar,FluBot,com.weico.international,1,1.5,MalwareBazaar: get_file sha256_hash
+281f119501c74728b3457e26a8b04bfcaa63786e36c1616a1b6bd21243bdd41d,main,1,benign,fdroid,,marto.rtl_tcp_andro,34,3.2,https://f-droid.org/repo/marto.rtl_tcp_andro_34.apk
+b461ad02bf71d2334a7c786e9de42b00515fe6093c06366f0308e5d99a26da7d,main,1,malware,malwarebazaar,Hydra,com.ncizacxo.rpykfle,1,1.0,MalwareBazaar: get_file sha256_hash
+5e3cfc9d5ad3cb5a01c3f3c86d08bfeeed64258763eb1fda5ff50f24fb63c1a3,main,1,benign,fdroid,,info.dvkr.screenstream,45004,4.5.4,https://f-droid.org/repo/info.dvkr.screenstream_45004.apk
+0968f706d92da8fa371cf88aeb4ba60e44733035e3311c60f9d36addb1c9d5b3,main,1,malware,malwarebazaar,Hook,com.jejisinepebuxo.cunenu,1,1.0,MalwareBazaar: get_file sha256_hash
+209e0670cb44a959dd628737eaa5b8df05bfb605e4706de49ea2b72684cf72e3,main,1,benign,fdroid,,com.stoutner.privacybrowser.standard,81,3.20.1,https://f-droid.org/repo/com.stoutner.privacybrowser.standard_81.apk
+a87925009ac434073430cd2d393ee4a62ca39efa28f41a1f91a20dfd460b1be3,main,1,malware,malwarebazaar,SpyNote,russia.integral.engine,92859437,92.85.94.37,MalwareBazaar: get_file sha256_hash
+5793cc041f1a468cb90f267a2be6a4630e4c49f55651af06ed324b2e1c594694,main,1,benign,fdroid,,de.oeffisounds.app,45,2.11.2,https://f-droid.org/repo/de.oeffisounds.app_45.apk
+6dda51e294cc343b50106676ad5708face3cfc7f16d99f69a34e4b3b85c632cc,main,1,malware,malwarebazaar,Coper,com.fullnamef,2,2.10,MalwareBazaar: get_file sha256_hash
+20cacca2791284f849d2222fc229915c0814bc7aa2ac193f07e65c819be846ee,main,1,benign,fdroid,,com.zorinos.zorin_connect,13700,1.37.0,https://f-droid.org/repo/com.zorinos.zorin_connect_13700.apk
+a52d2105d680d029f9cc5c9c77f639e47ae520e41ce7294bbad77b8f2931796a,main,1,malware,malwarebazaar,Cerberus,com.hmxuxgdngpi.bkqrlzkuwzuj,1,1.0,MalwareBazaar: get_file sha256_hash
+66711fd47c0c0e651bbe67c06f5c6f8864f1470cfa49fdc9a7f423e288e30e93,main,1,benign,fdroid,,com.gh4a,78,4.6.15,https://f-droid.org/repo/com.gh4a_78.apk
+942106b0a31c6d963788c539a2a764cbd190baa5cbe80a1c90be67751249f535,main,1,malware,malwarebazaar,IRATA,ir.shz.Babsixii,1,,MalwareBazaar: get_file sha256_hash
+8000ee228e74a6cc5f1b89c7cf8fd4a268dae016d46e92907e5c0a2a151c27f0,main,1,benign,fdroid,,com.daemon.ssh,68,2.1.50,https://f-droid.org/repo/com.daemon.ssh_68.apk
+36158735c5442bb6a2f5432226403905551f360d7ce99fa51e9d2b54b7cd02e7,main,1,malware,malwarebazaar,FluBot,com.snda.wifilocating,1,1.5,MalwareBazaar: get_file sha256_hash
+0fb2c88d217d4eeb1db1dd0eaf3b8c76852a82f762bad197849d68faa22cfd57,main,1,benign,fdroid,,com.jmstudios.chibe,5,1.2.2,https://f-droid.org/repo/com.jmstudios.chibe_5.apk
+49d69ac875a07acf7aa353a52d5ff75fac3e39401ab051f1f2804ecb2c336a0a,main,1,malware,malwarebazaar,Hydra,com.urge.useless,3,3.0,MalwareBazaar: get_file sha256_hash
+03465c636033c973525976da249843d3529fd26b20b07870e196e9488cdf15d5,main,1,benign,fdroid,,cxa.lineswallpaper,14,1.6,https://f-droid.org/repo/cxa.lineswallpaper_14.apk
+d6cf06cd34f50317131591268d23ef266c01bf3f758893568f10204825cc3369,main,1,malware,malwarebazaar,SpyNote,com.android.tester,1,6.4.4,MalwareBazaar: get_file sha256_hash
+637704c2466c814979de2f65e98bde4c64e4a3c0ff1536c159943e6eba4a1653,main,1,benign,fdroid,,com.apps.adrcotfas.goodtime,366,3.3.0,https://f-droid.org/repo/com.apps.adrcotfas.goodtime_366.apk
+dbcf1e78a34e742832a2dbe46eec985ede3ff659c7f5801611c3b22b5a5cd379,main,1,malware,malwarebazaar,Coper,com.soongrowy,6,6.5,MalwareBazaar: get_file sha256_hash
+612c5fb529b8a4a18386600f075246b87747b5f2b9747dc3bddc8c6f5609ae4d,main,1,benign,fdroid,,dev.ukanth.ufirewall,20261004,5.0.0-BETA_1,https://f-droid.org/repo/dev.ukanth.ufirewall_20261004.apk
+9b55f8708c349c1360c4fe60b22993a62dc16654b569f74c467ade3b26567032,main,1,malware,malwarebazaar,IRATA,com.MrXnxVip.global,1,1.0,MalwareBazaar: get_file sha256_hash
+1525dec5a14e3bb229b2eafdc0afff6963da9240905ea4c09cd6602c44e5cf39,main,1,benign,fdroid,,com.github.olga_yakovleva.rhvoice.android,118050,1.18.5,https://f-droid.org/repo/com.github.olga_yakovleva.rhvoice.android_118050.apk
+d300e348a236c6fc23bceae84fdbd6deecf8f41565c032c0d062733fcb066a6e,main,1,malware,malwarebazaar,Hydra,com.ombththz.ufqsuqx,1,1.0,MalwareBazaar: get_file sha256_hash
+26d763ba7360fe0b4bde3e571b7bd92d8a2a05e695f5835e12421e38cfc204d1,main,1,benign,fdroid,,org.asafonov.blockbuster,12,1.6,https://f-droid.org/repo/org.asafonov.blockbuster_12.apk
+9168ba86b2b9cffb9aa23d920104b1f249bab7e3d512e9a9f6a4b667f1ee5aaf,main,1,malware,malwarebazaar,SpyNote,bundle.syntax.del,15841641,15.84.16.41,MalwareBazaar: get_file sha256_hash
+6c692921eca2799d48d618c3ac37b86bf3152cd9e9186583e58c2d21a960ee1c,main,2,benign,apkpure,,com.medisafe.android.client,20166,9.51.0,isil_apkpure/ (bulut sürücü); 19 split
+f57308a3d0a09d0da95d9055ec76e3dced8292b47fcd41fef237ebf7c1ad5f03,main,2,malware,malwarebazaar,Anubis,com.pro.expert.crypto2.converter,2,1.1,MalwareBazaar: get_file sha256_hash
+61a50936e728518ce90e7191f8454a98ff24a80b866fa58292a0b474d2dabcd1,main,2,benign,fdroid,,com.agateau.tinywheels.android,33,1.0.1,https://f-droid.org/repo/com.agateau.tinywheels.android_33.apk
+14f8c7b4b5cca8e02598309a1192d51f241ea68192c3cab5fb4ab9399d75f505,main,2,malware,malwarebazaar,Vultur,com.wsandroid.suite,67100027,6.7.1.27,MalwareBazaar: get_file sha256_hash
+3fd517ea53768bad6dd3f69a0f440bec8ffacb2192ba42a29c5eb017820525b3,main,2,benign,apkpure,,com.meetup,3151,2026.12.15.3151,isil_apkpure/ (bulut sürücü); 19 split
+0c485d9cbf8aae82788b863512c750ea0b01a859ac4c7ae2461ed52482c02fed,main,2,malware,malwarebazaar,AhMyth,ahmyth.mine.king.ahmyth,1,1.0,MalwareBazaar: get_file sha256_hash
+a2e0a31d2ea1c7ac05331f9a7d305aa11f30b9e124307a75f807282e3e1105c3,main,2,benign,fdroid,,org.mian.gitnex,1510,15.1.0,https://f-droid.org/repo/org.mian.gitnex_1510.apk
+ee5632e3c0717693c9ab993c2b0c5b6edb503383215895f99800d915d92d1b8e,main,2,malware,malwarebazaar,Alien,umbrella.thought.elevator,1,1.0,MalwareBazaar: get_file sha256_hash
+42958d4589654d9a9317b9b777f0a8b3c2637b8c8b11229308f9aea4143c2a33,main,2,benign,apkpure,,com.xiaomi.wearable,908348,9.8.348i,isil_apkpure/ (bulut sürücü)
+4d134bc0f0ba1e53c46da971679bf81c7af18c598c2ceb03dde87278f8c08aba,main,2,malware,malwarebazaar,Coper,com.southpower29,8,8.10,MalwareBazaar: get_file sha256_hash
+d8ecb9745aad53d6678f334bbc6d96097eecf9b7576418df391458b935860896,main,2,benign,fdroid,,eu.veldsoft.svarka.odds.calculator,4,1.2.1,https://f-droid.org/repo/eu.veldsoft.svarka.odds.calculator_4.apk
+96cf6822cc7f421cd10cd9ca463b1f04b54929e6b1949743a56531b13d6479ee,main,2,malware,malwarebazaar,pkg:com.sm.jkckycrqofp,com.sm.jkckycrqofp,352136,1.0,MalwareBazaar: get_file sha256_hash
+1e003ccc47ea6cf62e0027df41f142ae487d95882429938fd02c7cfd170db4cb,main,2,benign,apkpure,,org.coursera.android,92671,6.18.0,isil_apkpure/ (bulut sürücü); 2 split
+f8684c1efbef406610fccdef85143a6fa1373ec0dac9a8c5e4a7dccec23bce17,main,2,benign,fdroid,,org.birthdayadapter,40000,4.0,https://f-droid.org/repo/org.birthdayadapter_40000.apk
+46326534553b3c5307d4c0347c12919b93b2699f9670593885cf52182a28180f,main,2,malware,malwarebazaar,SpyNote,com.whhh.premium,3000,3.0.0.0,MalwareBazaar: get_file sha256_hash
+5b08920217fa425c0e31d1a8fcce34cc7fa00d3658b78f57a6067593c8d4ffd0,main,2,benign,apkpure,,com.playrix.gardenscapes,110100,10.1.0,isil_apkpure/ (bulut sürücü); 13 split
+34d3338408dfd8244ba7ee655f558f0e06e0982cb76584f88707f6d0bdcf6a2c,main,2,malware,malwarebazaar,FluBot,com.dailyyoga.cn,1,1.5,MalwareBazaar: get_file sha256_hash
+057b01f65eaf211c4521833b2f80199f00dcb97e5876d6934cfd68f70ad34abc,main,2,benign,fdroid,,com.owncloud.android,48000401,5.0.0-beta.1,https://f-droid.org/repo/com.owncloud.android_48000401.apk
+fe329c93c8a90149e50f48acaa77702e071290aa58203fc886fead002ff46094,main,2,malware,malwarebazaar,Cerberus,esoskilaxwlipldf.zxexxdgcajlmfpewlufaqqxb.xif,1,1.0,MalwareBazaar: get_file sha256_hash
+60356cafc7811bb90b7335d48f86c27ab19f724e99195f195f5d016589383472,main,2,benign,apkpure,,com.tumblr,1470600109,47.6.0.109,isil_apkpure/ (bulut sürücü); 14 split
+8856ac19f179461c4008249c342c8dadbd17118f80f43ce0229ddb1cda33bd67,main,2,malware,malwarebazaar,TeaBot,com.akbjmrnec.wiuvhfydb,1,1.0,MalwareBazaar: get_file sha256_hash
+8a702f85afe83385d5fb61cbcf40536411376f64bbb1712910d4ed00182b8303,main,2,benign,fdroid,,org.isoron.uhabits,20302,2.3.2,https://f-droid.org/repo/org.isoron.uhabits_20302.apk
+14b005352c07490b3689ac4eb187eb68d2b50cd135e57e1bca2f3469b10e2dd5,main,2,malware,malwarebazaar,Ermac,com.tencent.mm,1,1.0,MalwareBazaar: get_file sha256_hash
+5efd7fe63db4249aa6396a44d2c9a8513a2467ec852ebcf9c46ca906a2687d41,main,2,benign,apkpure,,com.nike.ntc,1700865600,6.73.2,isil_apkpure/ (bulut sürücü)
+fd3cbfc71e0feb30f50a90f9d4e8aa3c4187ecaf0ef532df881121cfd83e5522,main,2,malware,malwarebazaar,pkg:com.cabite.codoni,com.cabite.codoni,22692,1.14.267,MalwareBazaar: get_file sha256_hash
+6b39fa6b4235664a10ab45903ba4cb92d8323d76806a28e994f44f248a998709,main,2,benign,fdroid,,de.moroway.oc,110003,11.0.3,https://f-droid.org/repo/de.moroway.oc_110003.apk
+a2ce904d5f022d26ed8ca55a7c82cf7008895f3250f8c54a5404844f80c9741b,main,2,benign,apkpure,,com.microsoft.teams,2026223223,1416/1.0.0.2026223202,isil_apkpure/ (bulut sürücü)
+e8bc2395997ed61511555af8ee3cee6663c159fe400ec11e78fb13199bd178d7,main,2,malware,malwarebazaar,Joker,com.alexander.language,2,2.0.0,MalwareBazaar: get_file sha256_hash
+f4db03030b0333b7a9bf5f217b9b11fdca3f3b0befff5290498947a9e8555119,main,2,benign,fdroid,,com.codelv.inventory,13,1.0.13,https://f-droid.org/repo/com.codelv.inventory_13.apk
+caeb78e3e16364c46d3ed58c8ba0a0c67c09db052e455e728f2a54f20871ff44,main,2,malware,malwarebazaar,GoldDigger,com.scbtest.test,,1.0.0,MalwareBazaar: get_file sha256_hash
+cf02c3f65de432ddced6a67125c0cb82452e6869cc58757ea5e6a181217b0cb2,main,2,benign,apkpure,,us.zoom.videomeetings,6702050,7.2.5.45052,isil_apkpure/ (bulut sürücü); 2 split
+201247484840a2db692f6f3011312e0b1ff74d31c55ac23f71d149b8c6f0e2b3,main,2,malware,malwarebazaar,Octo,com.freeroad11,5,5.2,MalwareBazaar: get_file sha256_hash
+a92205901130f86ca66aaad1d01efe410f2b866282125a560ae2ea224c05df54,main,2,benign,fdroid,,org.kde.kdeconnect_tp,13706,1.37.6,https://f-droid.org/repo/org.kde.kdeconnect_tp_13706.apk
+4f1822817690d89943e7e57468ab4366e360772c0adce67bf74a7224b3732dee,main,2,malware,malwarebazaar,SharkBot,com.esqftazog8dbotp2fx.fihbgevw2svjeq0d,1,1.0,MalwareBazaar: get_file sha256_hash
+e8e6027b4c1363e002a733f788b750fe8384291419988d3e9fcc3c68d06e4308,main,2,benign,apkpure,,com.google.android.apps.magazines,2022256962,5.172.0.1036439826,isil_apkpure/ (bulut sürücü); 19 split
+54318a908bc0d347fb56fe48ff7ca7e16fe5eec1d69e7248c902eac0edd45a5b,main,2,malware,malwarebazaar,Hydra,com.gzjgyfds.owzgxab,1,1.0,MalwareBazaar: get_file sha256_hash
+50f28e97d046a5567a2f42fd2e46d387217ddc7f99c91ff21fbb5413cc23e779,main,2,benign,fdroid,,me.tsukanov.counter,36,36,https://f-droid.org/repo/me.tsukanov.counter_36.apk
+d21b06d6862a661685a1e3a135477935d72903bd957175d113bfbba011db76b2,main,2,malware,malwarebazaar,BRATA,ir.shz.shzkisi,1,,MalwareBazaar: get_file sha256_hash
+94417c3c9c5c6592347c822ef748a7ab576e696b691950175e0270efc6fb4d52,main,2,benign,apkpure,,com.fandango,357,17.5,isil_apkpure/ (bulut sürücü); 3 split
+7ddeac8aeb3cee021516c4e1000250f8586cb49473f4a69f6ee7edf5ef569ff0,main,2,benign,fdroid,,de.kromke.andreas.unpopmusicplayerfree,65,2.85,https://f-droid.org/repo/de.kromke.andreas.unpopmusicplayerfree_65.apk
+e3dedeedfa33296dcc07590df9a3735e92c5dd23e4940a6b1caaa44460eaca76,main,2,malware,malwarebazaar,Triada,io.publishertxo.eap,242479003,2.24.24.79,MalwareBazaar: get_file sha256_hash
+a9f5221b5867edae70b06031d9e6d52ee3474f1bfcf59b320a8c721bbafdbb20,main,2,benign,fdroid,,com.secuso.torchlight2,100,1.3.5,https://f-droid.org/repo/com.secuso.torchlight2_100.apk
+1a29b5ebfd10a9ee668c9ec95b1d3abb4666d66ddfb41f4b1628bca550b76bad,main,2,malware,malwarebazaar,IRATA,Mad1sal.com,1,,MalwareBazaar: get_file sha256_hash
+1969484ed27584bf953e2b38353819f4727978d550f24f13639b26fef179d82b,main,2,benign,fdroid,,de.schildbach.wallet,110300,11.03,https://f-droid.org/repo/de.schildbach.wallet_110300_58dcd8a.apk
+cde47bed5ec83e29f6455ec35228c3f56d488393668f5b720b79fcd6cb3bc098,main,2,malware,malwarebazaar,SpyMax,spymax.stub7.suffix,1,@7F050003,MalwareBazaar: get_file sha256_hash
+277786ecf8ec8f73a5cb3710e0b8ca3d2bdd28d669a91f65f65fb307bad85ca9,main,2,benign,fdroid,,lab.rreedd.oyatsu,14,7.2,https://f-droid.org/repo/lab.rreedd.oyatsu_14.apk
+2c7d4e5beefea306e7832ca509207c1c0b267302b269d43917de96c989bacfb1,main,2,malware,malwarebazaar,Hook,com.pigfdswid.eysluoake,1,1.0,MalwareBazaar: get_file sha256_hash
+4a48edd2e2a378ea35d8f3faad5cbbc9f367eb9cf11794d75c146cd088dcdba6,main,2,benign,fdroid,,org.paladyn.mediclog,25,0.2.19,https://f-droid.org/repo/org.paladyn.mediclog_25.apk
+dde973f01e5116b7482d50559496ff35acff4c043c82f00fcc63d23c621daaad,main,2,malware,malwarebazaar,Anubis,com.remote.apq,1,1.0,MalwareBazaar: get_file sha256_hash
+fbe87207c770a9df4fdf9231cea459287ca6fe4b38aaf580d08a8d3f7399c410,main,2,benign,fdroid,,com.rechnen.app,22,3.1,https://f-droid.org/repo/com.rechnen.app_22.apk
+4ff779aae25dd9b690d8d889ada3b2d76555393ad456cbcb00c73f580b76313a,main,2,malware,malwarebazaar,Vultur,com.wsandroid.suite,67100027,6.7.1.27,MalwareBazaar: get_file sha256_hash
+517aa3c4be452ea8534ccb0ac84dbeb91fcfea9b6debdb855624419d481aa650,main,2,benign,fdroid,,org.eu.exodus_privacy.exodusprivacy,24,3.4.0,https://f-droid.org/repo/org.eu.exodus_privacy.exodusprivacy_24.apk
+8542c3f7c5ac22933f95529085b73f98f6ae7f1548e9ac1b57a7cf9458500a1d,main,2,malware,malwarebazaar,AhMyth,ahmyth.mine.king.ahmyth,1,1.0,MalwareBazaar: get_file sha256_hash
+e1f6ba10812c74016ad626e11e27a1ae450aec2c0964a11466abb9e7a9c8ef84,main,2,benign,fdroid,,io.github.muntashirakon.AppManager,451,4.1.1,https://f-droid.org/repo/io.github.muntashirakon.AppManager_451.apk
+93eb5ccb04247b0a1ede0a34b08397fdc3b7e279ffcaf0e81433cb388e9b0a9c,main,2,benign,fdroid,,jwtc.android.chess,336,10.8.0,https://f-droid.org/repo/jwtc.android.chess_336.apk
+d0c32e4c17de29509486482e515956033a27982c41c54392f9e0ce826840daec,main,2,malware,malwarebazaar,Alien,com.dream.caution,1,1.0,MalwareBazaar: get_file sha256_hash
+6da4e665e9d35e3fd09d4fd230feebd6825f6e35718145f00e3246c1da9ef160,main,2,benign,fdroid,,eu.webdragon.storygame,10,1.3.0,https://f-droid.org/repo/eu.webdragon.storygame_10.apk
+b61b36bfd72e3411c7950703908bbe5943c3ec6b0829da365b63fafe287189d0,main,2,malware,malwarebazaar,Coper,com.vwlantest93doodleoverlay,1,1.0,MalwareBazaar: get_file sha256_hash
+04877bd7846b1d9a475da8b73d52a1597684e007b3e540371fb0749bf31b736d,main,2,benign,fdroid,,org.woheller69.tlgemma,13,1.3,https://f-droid.org/repo/org.woheller69.tlgemma_13.apk
+b38d466dbb28feb20f4f8cc9d9a3b2204bf38e487e7cc5f057a756dd5f40b7c6,main,2,malware,malwarebazaar,SpyNote,com.generating.cio,1000,5.0.0.0,MalwareBazaar: get_file sha256_hash
+5e5c49cfbdd1fc0c8e900da3621f738dca3351892b2212ccf8648e42f8f89de2,main,2,benign,fdroid,,dev.maartje.hetsaldo,6,1.3.1,https://f-droid.org/repo/dev.maartje.hetsaldo_6.apk
+28cf23f76582b13705346e8fe77802785267e6b2ab2072bf9c2b9b918b2b588b,main,2,malware,malwarebazaar,Cerberus,com.timber.funny,1,1.0,MalwareBazaar: get_file sha256_hash
+52b0d5633f9a8b5d490701e6a3393a466318f250a914e6a6a4d38e17df4de3dc,main,2,benign,fdroid,,eu.zimbelstern.tournant,41,2.11.1,https://f-droid.org/repo/eu.zimbelstern.tournant_41.apk
+c3c7df127552aa2594ad335d7cc955cb1274cc322455a89b1856a2adf9f83ded,main,2,malware,malwarebazaar,TeaBot,com.bracket.original,4,3.0,MalwareBazaar: get_file sha256_hash
+f8146e907814d33ecf83683436b11c577c8c9ca74f7bc2bcc1cbe06b2815f942,main,2,benign,fdroid,,com.powerje.nyan,20,2.1.1,https://f-droid.org/repo/com.powerje.nyan_20.apk
+d0279f6afa15e29234f752229e9b91312fc118f1c73971a2042e163d586c3792,main,2,malware,malwarebazaar,Ermac,com.jakedegivuwuwe.yewo,1,1.0,MalwareBazaar: get_file sha256_hash
+f8b3312f9ab09df0d882564ffc84aa39f65f4b406ae73f7f595e3debe2963f48,main,2,benign,fdroid,,com.limelight,315,12.2,https://f-droid.org/repo/com.limelight_315.apk
+9207383374fde61652550ae7e7adf1696d00776e5e85b78b2931b0f42a0d1c1f,main,2,benign,fdroid,,org.transdroid.full,3000015,3.0.0-beta3,https://f-droid.org/repo/org.transdroid.full_3000015.apk
+3e153f5c6940931378c1c5e52ac175348cb42e02c8cc845a45ba3f7c24d29f22,main,2,malware,malwarebazaar,Joker,com.filemaster.nx.manager,3,1.0.2,MalwareBazaar: get_file sha256_hash
+6f257de13d3ffb0e72f5d703f6575fd52c6e3e61995c5777c0c5c85f69935913,main,2,benign,fdroid,,net.sf.times,1501,15.01,https://f-droid.org/repo/net.sf.times_1501.apk
+846a04a5a04dad7129abe56d82b0578d4e2af6d6f73cfdf9de364c001d00c24d,main,2,malware,malwarebazaar,Octo,com.riverfront8,5,5.3,MalwareBazaar: get_file sha256_hash
+51fc905c91fcd9ffa17ded84925355e9f2e79cf077f95890cb5055d5539ab3f5,main,2,benign,fdroid,,me.hackerchick.catima,1010,2.46.1,https://f-droid.org/repo/me.hackerchick.catima_1010.apk
+844efceeeeff73da35ac13c217ad5723c456ecec01fada7f92b9203fc29e7dcd,main,2,malware,malwarebazaar,SharkBot,com.sidalistudio.developer.app,9,2.9,MalwareBazaar: get_file sha256_hash
+ea2da08ed4913c1923d09c3ac05159a24aa3b83c3735abc935f904d4899785cf,main,2,benign,fdroid,,com.mcsnowflake.worktimer,13,1.5,https://f-droid.org/repo/com.mcsnowflake.worktimer_13.apk
+b16b3243bc9a93df147b1a8e08e94800282a7eadf76269424ee890241e842401,main,2,malware,malwarebazaar,Hydra,com.wlfuzvxs.ojrcbuf,6,6.0,MalwareBazaar: get_file sha256_hash
+dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959,main,2,benign,fdroid,,org.fdroid.fdroid,2000053,2.0.3,https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk
+3476006a8f64bfe72a8b04477f6005293b5854cfbc58bee2ea28e59b58f0e316,main,2,malware,malwarebazaar,Triada,com.fmwhatsapp,999999999,2.24.2.74,MalwareBazaar: get_file sha256_hash
+7df3f569a198b4447683156f1aebfde48110ea0a352ea84b895370c439da70e2,main,2,benign,fdroid,,me.lecaro.breakout,29856654,29856654,https://f-droid.org/repo/me.lecaro.breakout_29856654.apk
+191fbf8741177e03e6b3b179b6c0a33dec5ffb0aa560a58bbe2bbee0cfea4480,main,2,malware,malwarebazaar,IRATA,com.errorforcode.netix,236,2.3.6,MalwareBazaar: get_file sha256_hash
+2b1a8a96d7b12d701d6ef3e34974cca3f5c33f4f4c6f0d3f7490fc9bdc966bb6,main,2,benign,fdroid,,com.metalshard.projectwave,2,1.4,https://f-droid.org/repo/com.metalshard.projectwave_2.apk
+26d9e6b4175586024545e5a18f57ecb4cc5acb9bae9a643c07110fc183871e6e,main,2,benign,fdroid,,com.github.gotify,36,2.10.1,https://f-droid.org/repo/com.github.gotify_36.apk
+9ba6ece1a921ccf5dd5a13e4fcbf4fa64601d3503a5995ea30f6826eff94afa1,main,2,malware,malwarebazaar,Hook,com.xcytrjoux.cqhfynogu,1,1.0,MalwareBazaar: get_file sha256_hash
+76ccb7194336af9b2e902e3161ca1cc2e1c516f254331525c3f90923c393a999,main,2,benign,fdroid,,com.odysee.floss,137,0.1.10-foss,https://f-droid.org/repo/com.odysee.floss_137.apk
+28c11bb998bf8c023a212c6518b4f8219c8583c2e79fc87d76be6fcad51b522f,main,2,malware,malwarebazaar,Anubis,extend.dress.since,1,1.5,MalwareBazaar: get_file sha256_hash
+a4c78bd0e10d7370c31126ba2cb6ec91b6e072bc460215e49f9a6ad4895ae9bc,main,2,benign,fdroid,,com.samco.trackandgraph,800045,10.5.1,https://f-droid.org/repo/com.samco.trackandgraph_800045.apk
+6de9c4a91a1d17473029aa0c7ca98580779734282cb91bf7aa7b8dd54cd6c6b6,main,2,malware,malwarebazaar,AhMyth,ahmyth.mine.king.ahmyth,1,1.0,MalwareBazaar: get_file sha256_hash
+180cceceb6c0d74fa2ed47b566bedea7946b700654a1eff82c61ac9fa1c92254,main,2,benign,fdroid,,org.cry.otp,31,4,https://f-droid.org/repo/org.cry.otp_31.apk
+8157189fdccfa3999b4b3d8ad5154e002a4fa5dd0578c0238c82935df6c55dd9,main,2,malware,malwarebazaar,Coper,com.lifecorrect49,2,2.8,MalwareBazaar: get_file sha256_hash
+fc78c0f6c4a0b38b13aa3557619cdf7774dbd6c29bcf417d4acfc5b9eb504825,main,2,benign,fdroid,,com.wbrawner.simplemarkdown.free,63,2026.10-free,https://f-droid.org/repo/com.wbrawner.simplemarkdown.free_63.apk
+0c6f7dd04cbdf6afc93f19e09255ab6e8b90e12ea04869864e415e119eeea5ba,main,2,malware,malwarebazaar,SpyNote,com.axisidp.mobile,2000,2.0.0.0,MalwareBazaar: get_file sha256_hash
+fb6a5bf9191e662fb1ae803d719b07bcc165e8d8bd4686e97f0abd46339af044,main,2,benign,fdroid,,fr.nuage.souvenirs,45,3.1.0,https://f-droid.org/repo/fr.nuage.souvenirs_45.apk
+c81234b6ceb3572c6d862a9313e019b98efd83165d8c085bd3e74971c66763bb,main,2,malware,malwarebazaar,Cerberus,com.first.smoke,1,1.0,MalwareBazaar: get_file sha256_hash
+cb80897ac043f747c31eff575b4c7199b97c86c97bc9b15a2c057e7cea4df8dd,main,2,benign,fdroid,,com.nicue.onetwo,42,2.2.0,https://f-droid.org/repo/com.nicue.onetwo_42.apk
+ecd666bc0304b96bee542f5fc6cd5322095a7593d5935e1ff92235eb2b588c71,main,2,benign,fdroid,,com.knirirr.beecount,139,2.7.6,https://f-droid.org/repo/com.knirirr.beecount_139.apk
+47bb7f855cdf116c62499240089fa1b7a69585e8b7f639e192b9d038da4094cd,main,2,malware,malwarebazaar,TeaBot,com.nnawozvvi.pamwhbawm,1,1.0,MalwareBazaar: get_file sha256_hash
+fba1483a8a4d6cf3b94dc7798272684982ff1aaef560e76cc25b02c34dd1a1be,main,2,benign,fdroid,,biz.binarysolutions.mindfulnessmeditation,7,2.3.2,https://f-droid.org/repo/biz.binarysolutions.mindfulnessmeditation_7.apk
+7a4238fc6f5d3c7731c2eb33911298eaa36986040858af56e76628c5dc83e265,main,2,malware,malwarebazaar,Ermac,nusku.ermacv2.apk,1,1.0,MalwareBazaar: get_file sha256_hash
+78b4c6b91c30c0b4974ecf5105b10688f256c62e9f1fe4196e614bc980790875,main,2,benign,fdroid,,privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist,100,1.2.1,https://f-droid.org/repo/privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist_100.apk
+3c7eec55d83a346b4f5f3f25dd9a56f5504a404f165db3fe4cb9717c7a166886,main,2,malware,malwarebazaar,Joker,com.wallme.k4hdwallppaer,38,3.8,MalwareBazaar: get_file sha256_hash
+7b60de91f2bd4d37f1330499101c436a2ceddbcee1fd7ff37e54b750f339cb5a,main,2,benign,fdroid,,com.waist.line,31101,3.11.1,https://f-droid.org/repo/com.waist.line_31101.apk
+5ad51d421227bc9976e9e9cdb9c37b6461a82e60efe0591a7a7014ec8e1f0379,main,2,malware,malwarebazaar,Octo,com.broughtbluea,9,9.3,MalwareBazaar: get_file sha256_hash
+3df323ffaf70d2918af1ae17e5572c0c98daf420940b25881206718ae8d9014f,main,2,benign,fdroid,,souch.smp,33,2.4,https://f-droid.org/repo/souch.smp_33.apk
+49bca7195e05926210f7dffe4289f6b30372db9de7af72bc6a4802cb477e5729,main,2,malware,malwarebazaar,Hydra,com.uzqxadsb.wybaqvf,1,1.0,MalwareBazaar: get_file sha256_hash
+256dfa7d4041daa552dc104d61144e6ea44945f7400d94b076f8555c34f553b2,main,2,benign,fdroid,,com.quaap.launchtime,860,0.8.6,https://f-droid.org/repo/com.quaap.launchtime_860.apk
+cdfaf0bda2bee638f5c5c6f547df1f5ca830a034253731f6528177745ac8ffff,main,2,malware,malwarebazaar,Triada,com.google.android.apps.fitness,61669,12.0.1,MalwareBazaar: get_file sha256_hash
+852e0566661fc09e139e1316b61f130b1a5170e84cf4f41d241ef3dc01cc3869,main,2,benign,fdroid,,ru.wohlsoft.thextech.fdroid,1070401,1.7.4.1,https://f-droid.org/repo/ru.wohlsoft.thextech.fdroid_1070401.apk
+e3902a991553e08972aba1cf244d9eb42c0998d8c2b2ea963828a0423c89df3d,main,2,benign,fdroid,,org.woheller69.hugassist,23,2.3,https://f-droid.org/repo/org.woheller69.hugassist_23.apk
+79455f06893fb537c6bf3ef5e995889f166d22fe88eb0632b128d14b5449bf04,main,2,malware,malwarebazaar,IRATA,com.notnull.release,1,2.1.1,MalwareBazaar: get_file sha256_hash
+12b83efacee7c522ac583e0894d1a2108bedb10e85a57d525784abc8b6956e89,main,2,benign,fdroid,,org.emunix.unipatcher,190000,0.19,https://f-droid.org/repo/org.emunix.unipatcher_190000.apk
+495a3ffa51f6e92b8467195d5c4117f652c60b15371a9db765322e293eb6205b,main,2,malware,malwarebazaar,Hook,com.bivedumibuhini.jekana,1,1.0,MalwareBazaar: get_file sha256_hash
+d21708690e2e3ccea584e64b628b8f0d162843089eba77b5980f4f1f289a9293,main,2,benign,fdroid,,de.baumann.browser,162,25.2,https://f-droid.org/repo/de.baumann.browser_162.apk
+b74b65f68641feb46d22fddb595fff57cba53f5e3d4d780f4b1bf9b2682a9230,main,2,malware,malwarebazaar,Anubis,cake.ice.reform,1,1.0,MalwareBazaar: get_file sha256_hash
+dd22fe864f24b4dd72e97c4f643927d92c445aeeacda70f6d4415f56eeff4044,main,2,benign,fdroid,,org.pyload.android.client,24,0.4.2,https://f-droid.org/repo/org.pyload.android.client_24.apk
+1e1e23c920eeaca8e9ffc1f946fcb978fa2419815b7b5dcf9a1cca9b934f8c4b,main,2,malware,malwarebazaar,AhMyth,com.android.vendng,4,1.0.2,MalwareBazaar: get_file sha256_hash
+342bc21fcaed30f27eca7a767ee4b37c1d82cf3f55c9880aaf18d5ac56fba67c,main,2,benign,fdroid,,de.chaosdorf.meteroid,60,2.15.2,https://f-droid.org/repo/de.chaosdorf.meteroid_60.apk
+340d1ff4143a560c2ca4400a6c2ca6e9448b6392c203ec190893e773b7a00265,main,2,malware,malwarebazaar,Coper,com.exampletrue45,4,4.7,MalwareBazaar: get_file sha256_hash
+d2a88041403913368f79e79cdb706ba5e89f91431e371a11df8ce256d1d6c8b3,main,2,benign,fdroid,,com.palliser.nztides,25,25,https://f-droid.org/repo/com.palliser.nztides_25.apk
+a4427a12d6c6fe3be49f0d7efc8eba407531e949120feb16fb145f6be775c7b3,main,2,malware,malwarebazaar,SpyNote,pool.swingers.brooks,78824325,78.82.43.25,MalwareBazaar: get_file sha256_hash
+8b938f3c16ef058c5e4af993c65553343c976a93f519f33af6c8030ddfcd7759,main,2,benign,fdroid,,ua.com.radiokot.photoprism,73,1.47.1,https://f-droid.org/repo/ua.com.radiokot.photoprism_73.apk
+fdd4218676647140275706018a5e8f7ef94047d73bd40a25c4db75cfc0a11611,main,2,benign,fdroid,,org.tasks,151414,15.14.2,https://f-droid.org/repo/org.tasks_151414.apk
+8beae1f6b21cec17eed82fb7af25e1782d5b7bf10fd22369603313f1b1a5e5e4,main,2,malware,malwarebazaar,Cerberus,com.cave.series,1,1.0,MalwareBazaar: get_file sha256_hash
+bd0cb8d833ee7f4936d0bce57278ae0be48cc85831780f162abbcedf71a44566,main,2,benign,fdroid,,com.commit451.gitlab,2080000,2.8.0,https://f-droid.org/repo/com.commit451.gitlab_2080000.apk
+9eceb9cfa14c5f82cf31bdced380faec9bf35060defe355c066e1acb36ba66ea,main,2,malware,malwarebazaar,Ermac,com.mazocexayori.kute,1,1.0,MalwareBazaar: get_file sha256_hash
+8fa68144623e16fc72b1c187a798c25be17846ac28ab5fac59c13b2316079c4c,main,2,benign,fdroid,,org.andstatus.app,370,62.03,https://f-droid.org/repo/org.andstatus.app_370.apk
+62da23d7b4078e960bd6d7845f91be6b94d9bc07837af1e6dea7040d18a93cb5,main,2,malware,malwarebazaar,Joker,com.textsms.haluktx.message,5,1.05,MalwareBazaar: get_file sha256_hash
+dec5739b4b91ff3876d380b06f1c464fa46634013db70791926224222841af6a,main,2,benign,fdroid,,net.diffengine.romandigitalclock,18,3.1.0,https://f-droid.org/repo/net.diffengine.romandigitalclock_18.apk
+49bc43a5b94d4a24f5561a98e3feac970fa37e9922a892f72351d5e94d77bc4c,main,2,malware,malwarebazaar,Hydra,com.anatolijserba.docscanner,111,8.8.4,MalwareBazaar: get_file sha256_hash
+585e5a7e80ec262d42b2836a2d78b1e3848521b74622a2ef210351e74105bc79,main,2,benign,fdroid,,com.documentsui.shortcut,9,1.0.8,https://f-droid.org/repo/com.documentsui.shortcut_9.apk
+8b05684a73f44ed82c0faf424b2d41a0c7b00c2fef4d7dc232c5433739a59f6c,main,2,malware,malwarebazaar,IRATA,com.nexipaytoken.app,200,200,MalwareBazaar: get_file sha256_hash
+98e98153d1d5231b23126afb12a25a483e32c6beff34592ad2fb6095fb562569,main,2,benign,fdroid,,com.flx_apps.digitaldetox,30100,3.1.0,https://f-droid.org/repo/com.flx_apps.digitaldetox_30100.apk
+697a13b1358a09008afcf17117a04cb253a11a30cd24944be1c60a4696dc27f0,main,2,malware,malwarebazaar,Hook,com.lexohiludulefu.jojuxewu,1,1.0,MalwareBazaar: get_file sha256_hash
+5a5b3b5717a9c14e260d70e5abf29d692a76b89472986e4fbdbc5878680221a1,main,2,benign,fdroid,,fr.mobdev.peertubelive,6,1.4.1,https://f-droid.org/repo/fr.mobdev.peertubelive_6.apk
+9025c2510cf926faa631d9db53f612a774b10c78be418a0e770b82be2bac0bce,main,2,malware,malwarebazaar,Coper,com.cpartner_edge26,1,1.0,MalwareBazaar: get_file sha256_hash
+b4b2b51e6cfc27b0a7726e9f4230f95f3542900bb7536333c89bbff83e9f0a5f,main,2,benign,fdroid,,com.anysoftkeyboard.janus,13,0.1.8,https://f-droid.org/repo/com.anysoftkeyboard.janus_13.apk
+930fe27152be8a102f4695c7ec93d1892808a3fff5f5d35910daee0ff3705de8,main,2,benign,fdroid,,fr.neamar.kiss,231,3.30.1,https://f-droid.org/repo/fr.neamar.kiss_231.apk
+17372844a0ecb548c70275a5e06f522a2445f2781410a246130757e0b7bc5396,main,2,malware,malwarebazaar,SpyNote,com.appser.verapp,1000,1.0.0.0,MalwareBazaar: get_file sha256_hash
+1e2e42ede9eee91861e248ace3fb90082e2277d36844cc08707d0ce7c27af720,main,2,benign,fdroid,,com.carriez.flutter_hbb,105050003,1.5.5,https://f-droid.org/repo/com.carriez.flutter_hbb_105050003.apk
+745531bf76372c3b01d415807a979032ccee9c06b80db744f67d0ea2dd1775ce,main,2,malware,malwarebazaar,Cerberus,talk.exercise.notice,1,1.0,MalwareBazaar: get_file sha256_hash
+489b537de7133d265ab8658a5c609bd214faea2bea0adf1842d84a750a0a07d9,main,2,benign,fdroid,,com.networkscanner.app,17,1.1.12,https://f-droid.org/repo/com.networkscanner.app_17.apk
+49c6811cbea7a607d6c50a1a013545d3f3f21d4033f3367e0f3b32bce472f0b5,main,2,malware,malwarebazaar,Hydra,com.cpfptrxbj.ayekvenjr,1,1.0,MalwareBazaar: get_file sha256_hash
+ba653eade09420992b7d0168febf2bf2b7c0b5392c0c1199a5c2a752d20dc9f4,main,2,benign,fdroid,,org.fossify.filemanager,17,1.6.5,https://f-droid.org/repo/org.fossify.filemanager_17.apk
+03c488c0f7f7c1c768ab6fda0ce3a6b52c9ea47ab51d0686df7f4af5a39e64af,main,2,malware,malwarebazaar,IRATA,,,,MalwareBazaar: get_file sha256_hash
+84561ecb49ae5d82ddfdc732bbd46eeb077bf09f021ce8b4ecb9cca04464df8f,main,2,benign,fdroid,,com.prangesoftwaresolutions.audioanchor,35,2.7.1,https://f-droid.org/repo/com.prangesoftwaresolutions.audioanchor_35.apk
+fce8298e4849d80d2191f1a9cf430fee0de57c6448501f544b17a0ce7c1f01d4,main,2,malware,malwarebazaar,Coper,com.rivertogether97,5,5.3,MalwareBazaar: get_file sha256_hash
+6f472cc8a04608761d558666283463397a3de4f03b5450f18a12adfb606ba639,main,2,benign,fdroid,,org.eagsoftware.rowmate,1,0.1,https://f-droid.org/repo/org.eagsoftware.rowmate_1.apk
+eec5096dfca6824317863f9225c29f6c4b3442c48fefa62dc382e3569bca5a60,main,2,malware,malwarebazaar,SpyNote,yps.eton.application,1,1.0,MalwareBazaar: get_file sha256_hash
+c91359efd1222c50d360a8ddc857f87c061448862a2341bb3b06de7e1a8d85f4,main,2,benign,fdroid,,org.epstudios.epmobile,95,2.41.0,https://f-droid.org/repo/org.epstudios.epmobile_95.apk
+fbbff4e443a9cca113f0fd798089035380a6aa7226b8ba077209e32025195bb5,main,2,benign,fdroid,,exe.bbllw8.anemo,18,2.7.1,https://f-droid.org/repo/exe.bbllw8.anemo_18.apk
+a8ecd437766e7960bf5002c553dc047f50db750818bee1a3f0ffdff1633f0d1b,main,2,malware,malwarebazaar,Cerberus,com.safe.census,1,1.0,MalwareBazaar: get_file sha256_hash
+d5bd3b12a4509cc451475390f57ece1e995edbc9e18c55b59de0773fdd242618,main,2,benign,fdroid,,com.georgernstgraf.polishedrecognition,10600,1.6.0,https://f-droid.org/repo/com.georgernstgraf.polishedrecognition_10600.apk
+003d2fd8ef8fc9d4765e4bbc650ecd20ef339be94606486629c003f683cb5982,main,2,malware,malwarebazaar,Hydra,kind.collect.action,17,17.0,MalwareBazaar: get_file sha256_hash
+480621da7c870831cbc4ad4876b4ccb8400014c105a8f8ac48b7a7c30b03f750,main,2,benign,fdroid,,io.keepalive.android,151,1.5.1,https://f-droid.org/repo/io.keepalive.android_151.apk
+ad1182d8bf3b1976e09f45b91085167559bc24e8f5e3f7315f96f344532cbcf8,main,2,malware,malwarebazaar,IRATA,com.ilmybnlapp.apk,200,200,MalwareBazaar: get_file sha256_hash
+0227b89bd61c149b5dc7c0e4d752eb12fbf1af35c372ec13b3e7c09ac96608aa,main,2,benign,fdroid,,dev.leonlatsch.photok,87,3.10.1,https://f-droid.org/repo/dev.leonlatsch.photok_87.apk
+29d0e29436724f76a93db39fded62efad80963062e4cfe690134e862bfd60ba9,main,2,malware,malwarebazaar,Coper,com.motherchildrenbyl,9,9.3,MalwareBazaar: get_file sha256_hash
+d1fbb4ce037d51784be7c00dfeb846932dda06298472885882dbaa0cfe714f94,main,2,benign,fdroid,,org.secuso.privacyfriendlypaindiary,100,1.3.4,https://f-droid.org/repo/org.secuso.privacyfriendlypaindiary_100.apk
+c35d663837787dedd7dce4dc55fd98151cf4f7ac3fe1ad60f56644eb48b50f59,main,2,malware,malwarebazaar,SpyNote,surgeon.sql.thy,3622722,36.22.7.22,MalwareBazaar: get_file sha256_hash
+9d7d65fd66dda20f8c26e72d710248a015b5f10f412653765e7914e9b5c05c8f,main,2,benign,fdroid,,org.liberty.android.fantastischmemo,241,10.12.2,https://f-droid.org/repo/org.liberty.android.fantastischmemo_241.apk
+faaf963fd84d0e7c86f8750115f5291f0692d0aca0f97e151cf4cc870a65d88e,main,2,malware,malwarebazaar,Hydra,com.bfyjyhdj.fdmomgg,1,1.0,MalwareBazaar: get_file sha256_hash
+6f7a6af0fe4a333acdcf0271e46bb739276b3b9fc677df50e05f0a2175b81a48,main,2,benign,fdroid,,za.co.lukestonehm.logicaldefence,25,2.0.1,https://f-droid.org/repo/za.co.lukestonehm.logicaldefence_25.apk
+407fa1cc3491c4e1e0f97ee844756ebfc2e84347ea6fbdf648d137ba38106bd9,main,2,benign,fdroid,,com.gianlu.dnshero,42,1.7.0,https://f-droid.org/repo/com.gianlu.dnshero_42.apk
+5c715ffcf305d15730f0ef36d2c8b58c31e42be4506af3c45cc0a2725d438a9b,main,2,malware,malwarebazaar,IRATA,com.ops.tm,1,,MalwareBazaar: get_file sha256_hash
+07fdb9f23f8ecc1f9ad1726a1491ffd08bd92750fdb9db94b841d02168dc4c08,main,2,benign,fdroid,,com.mkulesh.micromath.plus,325,2.23.3,https://f-droid.org/repo/com.mkulesh.micromath.plus_325.apk
+20a8843be4c743750ee184a3d9a8e1f60aacdeb57be1fe41a9b7a800eb8bbda9,main,2,malware,malwarebazaar,Coper,com.lettername7,3,3.3,MalwareBazaar: get_file sha256_hash
+c69d1c323fa27db2ef08d7654631f20ff33c5ec5b365a667837bf9a4649668e3,main,2,benign,fdroid,,ch.nilsgrob.android.bluemoon,10,1.3.0,https://f-droid.org/repo/ch.nilsgrob.android.bluemoon_10.apk
+c684dd975ab9900f3ac0e7a5f0a0853f28a700513fa96f69d42a3276a47f061b,main,2,malware,malwarebazaar,SpyNote,com.appd.instll.load,331165,3.31.165,MalwareBazaar: get_file sha256_hash
+a6b09d4091e76e1f9a8ef80b19bbf969ded6236989b5c9a736a17f11381bda0d,main,2,benign,fdroid,,com.cliffracertech.soundaura,15,1.6.4,https://f-droid.org/repo/com.cliffracertech.soundaura_15.apk
+59bbe02d24b8c0415204e8756e835ce8e97047013299e35e1f85334e15b763e0,main,2,malware,malwarebazaar,Hydra,com.jfdfnnsvj.mhgeqpdox,1,1.0,MalwareBazaar: get_file sha256_hash
+ed44fd844d7ce7afa84f7902b68233b08a6b82c137de117bcf6ad19c1fa4ef6f,main,2,benign,fdroid,,com.gitlab.ardash.appleflinger.android,1006001,1.6.1,https://f-droid.org/repo/com.gitlab.ardash.appleflinger.android_1006001.apk
+09eb87493c014406a0d83996a8b1894da5257fd6166921878a9bbd42b1e9390e,main,2,malware,malwarebazaar,SpyNote,cmf0.c3b5bm90zq.patch,1,2.4.8,MalwareBazaar: get_file sha256_hash
+0a44d03695fdfc3af75172ef8c7e1b8d13553994c26985b412f116868fac2120,main,2,benign,fdroid,,dev.hloth.zaragoza_tarjeta_bus,5,1.4,https://f-droid.org/repo/dev.hloth.zaragoza_tarjeta_bus_5.apk
+660f04e24e94d139bf7b3bc913dc02b5ac4a0e9e358229e4ef2d90528670efd6,main,2,malware,malwarebazaar,Hydra,com.sltmnzzlg.tcvwkmbpv,1,1.0,MalwareBazaar: get_file sha256_hash
+07be4a7f425f595479cd2aa0aeb9ecb39276e97b9a81da0b1a8e4fde07381f46,main,2,benign,fdroid,,aws.apps.usbDeviceEnumerator,81,3.0.0.81,https://f-droid.org/repo/aws.apps.usbDeviceEnumerator_81.apk
