@@ -1,0 +1,133 @@
+{
+ "_aciklama": "BMT-440 D1-D5 whitelist'i. Normal Android/emulator/enstrumantasyon davranisi zararli sayilmasin diye (hocanin 4. maddesi). Raporda tablo olarak verilir. Her girdinin gerekcesi 'neden' alaninda.",
+ "domains": {
+  "neden": "Google/Android altyapisi ve emulator imajindaki (Google APIs) sistem servislerinin trafigi; Android cercevesinin bellekte bulunan XML/SAX/XMP/font ad alanlari (ccil.org TagSoup, xml.org SAX, adobe.com XMP, sun.com, monotype.com); TLS sertifika dogrulamasinin CRL/OCSP/AIA adresleri (RFC 5280; pki.goog, lencr.org, digicert ...). Hepsi uygulamadan bagimsiz gorulur. eTLD+1 duzeyinde (Mozilla PSL). 17 Ara ek: securetrust.com, globalsign.net, public-trust.com (CA CRL/OCSP adresleri, RFC 5280 — sertifika zincirinde gömülü); chromestatus.com (Chromium/WebView iç stringi); jetbrains.com (Kotlin stdlib hata mesajlarındaki youtrack bağlantıları). Gerçek veride iki sınıfta da kütüphane kaynaklı göründükleri için eklendi.",
+  "items": [
+   "google.com",
+   "googleapis.com",
+   "gstatic.com",
+   "googleusercontent.com",
+   "googlevideo.com",
+   "google-analytics.com",
+   "googletagmanager.com",
+   "googlesyndication.com",
+   "googleadservices.com",
+   "doubleclick.net",
+   "gvt1.com",
+   "gvt2.com",
+   "gvt3.com",
+   "ggpht.com",
+   "youtube.com",
+   "ytimg.com",
+   "android.com",
+   "android.clients.google.com",
+   "app-measurement.com",
+   "firebaseio.com",
+   "firebase.com",
+   "firebaseinstallations.googleapis.com",
+   "crashlytics.com",
+   "goo.gl",
+   "withgoogle.com",
+   "googledomains.com",
+   "1e100.net",
+   "chromium.org",
+   "w3.org",
+   "xmlpull.org",
+   "apache.org",
+   "schemas.android.com",
+   "ntp.org",
+   "mozilla.org",
+   "json-schema.org",
+   "ccil.org",
+   "sun.com",
+   "xml.org",
+   "adobe.com",
+   "monotype.com",
+   "unicode.org",
+   "ietf.org",
+   "pki.goog",
+   "lencr.org",
+   "letsencrypt.org",
+   "digicert.com",
+   "sectigo.com",
+   "globalsign.com",
+   "entrust.net",
+   "amazontrust.com",
+   "usertrust.com",
+   "comodoca.com",
+   "verisign.com",
+   "symcd.com",
+   "symcb.com",
+   "securetrust.com",
+   "globalsign.net",
+   "public-trust.com",
+   "chromestatus.com",
+   "jetbrains.com"
+  ]
+ },
+ "domain_suffixes_neden": "Ek: bu sonekle biten tum host'lar (ör. *.google.com, *.gvt1.com) yukaridaki eTLD+1 eslesmesiyle zaten kapsanir.",
+ "ips": {
+  "neden": "Emulatorun sanal ag adresleri (Android Emulator networking dokumantasyonu: 10.0.2.2 host, 10.0.2.3 DNS, 10.0.2.15 cihaz) ve ozel/yerel adresler.",
+  "items": [
+   "10.0.2.2",
+   "10.0.2.3",
+   "10.0.2.15",
+   "127.0.0.1",
+   "0.0.0.0",
+   "255.255.255.255"
+  ],
+  "private_ranges_excluded": true,
+  "oid_prefixes": {
+   "neden": "X.509/ASN.1 nesne tanımlayıcıları (OID; ITU-T X.660, RFC 5280) noktalı 4 sayı olarak IPv4'e benzer (ör. 1.3.6.1 = iso.org.dod.internet). Bellekteki sertifika verisinden gelir, IP değildir.",
+   "items": [
+    "1.3.6.1",
+    "1.2.840.",
+    "1.3.6.",
+    "2.5.29.",
+    "2.5.4.",
+    "2.16.840."
+   ]
+  }
+ },
+ "code_paths": {
+  "neden": "D2: Google Play Services dinamik modulleri (Dynamite/Chimera) ve WebView, uygulamadan bagimsiz olarak yazilabilir dizinden kod yukler.",
+  "substrings": [
+   "/com.google.android.gms/",
+   "/com.google.android.webview/",
+   "/com.android.chrome/",
+   "/app_chimera/",
+   "/app_webview/",
+   "/com.google.android.trichromelibrary"
+  ]
+ },
+ "maps": {
+  "neden": "D3: ART/JIT kod onbellegi (dalvik-jit-code-cache, memfd:jit-cache, jit-zygote-cache) normal calisma ani kod uretimidir; frida-agent analiz aracinin kendisidir. Sistem kutuphane yollari dosyaya bagli oldugu icin D3'e zaten girmez.",
+  "name_substrings": [
+   "jit-cache",
+   "jit-zygote-cache",
+   "dalvik-jit-code-cache",
+   "dalvik-zygote-jit-code-cache",
+   "dalvik-data-code-cache",
+   "frida-agent",
+   "frida-gadget",
+   "[vdso]",
+   "[vectors]",
+   "[vsyscall]"
+  ],
+  "baseline_from_controls": "Dosyaya bagli olmayan exec bolgelerinden kontrol APK'larinda (zararsiz test uygulamalari) her surecte gorulen (izin, boyut) imzalari (ör. Frida trampolinleri) kod tarafindan kontrol kosularindan otomatik cikarilir; elle sayi girilmez."
+ },
+ "receiver_actions": {
+  "neden": "D5: Chromium/WebView ve AndroidX kutuphanelerinin, uygulama kodundan bagimsiz olarak dinamik kaydettigi receiver'lar. <PKG> = uygulamanin paket adi.",
+  "items": [
+   "<PKG>.GPU_PROFILER_START",
+   "<PKG>.GPU_PROFILER_STOP",
+   "<PKG>.GPU_PROFILER_LIST_CATEGORIES",
+   "android.intent.action.PROXY_CHANGE",
+   "android.intent.action.APPLICATION_RESTRICTIONS_CHANGED",
+   "android.intent.action.HEADSET_PLUG",
+   "android.hardware.usb.action.USB_DEVICE_ATTACHED",
+   "android.hardware.usb.action.USB_DEVICE_DETACHED",
+   "android.intent.action.TIMEZONE_CHANGED"
+  ]
+ }
+}

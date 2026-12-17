@@ -1,0 +1,8 @@
+requests>=2.31
+pyzipper>=0.3.6
+frida==17.28.0
+frida-tools
+psutil
+androguard>=4.1
+apkid>=2.1.5
+pandas>=2.0

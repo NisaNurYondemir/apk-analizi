@@ -1,0 +1,21 @@
+# Veri ve örnekler asla repoya girmez
+data/
+runs/
+runs_sure/
+work/
+logs/
+paket/
+results*/
+.venv/
+tools/frida-server
+tools/apkeep
+*.apk
+*.xapk
+*.apks
+*.zip
+*.dex
+*.jar
+*.pcap
+__pycache__/
+*.bak*
+.env
