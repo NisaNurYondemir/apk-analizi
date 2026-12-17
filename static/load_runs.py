@@ -134,13 +134,13 @@ def _run_files(run_dir):
     return out
 
 
-def load_runs(root, include_controls=False):
+def load_runs(root, include_controls=False, runs_name="runs"):
     """
     Dönüş: (df, excluded)
       df       : veri setine giren koşular (status ok, etiketli, meta.json var)
       excluded : dışarıda kalanlar ve nedeni
     """
-    runs_dir = os.path.join(root, "runs")
+    runs_dir = os.path.join(root, runs_name)
     meta_dir = os.path.join(root, "data", "meta")
     static_dir = os.path.join(root, "data", "static")
 

@@ -76,7 +76,83 @@ function heapRanges() {
   return out;
 }
 
+// v2: snippet'ten "://" eşleşmesini içeren boşluksuz parça (URL belirteci). Pencerenin sonuna
+// dayanan (kesilmiş olabilecek) belirteç null döner.
+function urlToken(txtBytes, width, matchOff) {
+  const n = Math.floor(txtBytes.length / width);
+  const at = Math.floor(matchOff / width);
+  const ok = (i) => {
+    const c = txtBytes[i * width];
+    if (width === 2 && txtBytes[i * width + 1] !== 0) return false;
+    return c > 0x20 && c < 0x7f && c !== 0x22 && c !== 0x27 && c !== 0x3c && c !== 0x3e;
+  };
+  let s = at, e = at;
+  while (s > 0 && ok(s - 1)) s--;
+  while (e < n && ok(e)) e++;
+  if (e >= n) return null;
+  let t = '';
+  for (let i = s; i < e; i++) t += String.fromCharCode(txtBytes[i * width]);
+  return t.length > 6 ? t : null;
+}
+
 rpc.exports = {
+  // v2 taraması: eşleşme tavanı YOK (süre/MB bütçesi aynı). İlk firstHits eşleşmenin snippet'leri v1 ile
+  // birebir aynı biçimde döner (v2(b) için); tüm eşleşmelerden benzersiz URL belirteçleri ayrıca döner (v2(a)).
+  scan2(budgetMs, maxTotalMb, firstHits, maxTokens) {
+    const t0 = Date.now();
+    const limit = maxTotalMb * 1024 * 1024;
+    const CHUNK = 4 * 1024 * 1024;
+    const first = new Set();
+    const tokens = new Set();
+    let bytes = 0, ranges = 0, hits = 0, errors = 0, truncated = false, tokensCapped = false;
+    let bytesAtFirstCap = null, msAtFirstCap = null;
+    let list = heapRanges();
+    const source = list ? 'proc_maps' : 'enumerateRanges';
+    if (!list) list = Process.enumerateRanges({ protection: 'rw-', coalesce: false })
+      .filter(r => !r.file).map(r => ({ base: r.base, size: r.size, name: '', prio: 2 }));
+    outer:
+    for (const r of list) {
+      ranges++;
+      const span = Math.min(r.size, 64 * 1024 * 1024);
+      for (let off = 0; off < span; off += CHUNK) {
+        if (Date.now() - t0 > budgetMs || bytes >= limit) { truncated = true; break outer; }
+        const len = Math.min(CHUNK, span - off);
+        const base = r.base.add(off);
+        bytes += len;
+        for (const pt of PATTERNS) {
+          let matches;
+          try { matches = Memory.scanSync(base, len, pt.hex); } catch (e) { errors++; continue; }
+          for (const m of matches) {
+            hits++;
+            const o = m.address.sub(base).toUInt32();
+            let before = Math.min(48 * pt.width, o);
+            before -= before % pt.width;
+            const after = Math.min(256 * pt.width, len - o);
+            try {
+              const buf = new Uint8Array(m.address.sub(before).readByteArray(before + after));
+              if (hits <= firstHits) {
+                const txt = toText(buf, pt.width);
+                if (txt.length > 6) first.add(txt);
+              }
+              if (tokens.size < maxTokens) {
+                const tk = urlToken(buf, pt.width, before);
+                if (tk) tokens.add(tk);
+              } else tokensCapped = true;
+            } catch (e) { errors++; }
+            if (hits === firstHits) { bytesAtFirstCap = bytes; msAtFirstCap = Date.now() - t0; }
+          }
+        }
+      }
+    }
+    return {
+      snippets: Array.from(first), tokens: Array.from(tokens), source: source,
+      ranges_visited: ranges, ranges_total: list.length, bytes_scanned: bytes, hits: hits,
+      first_cap_reached: hits >= firstHits, bytes_at_first_cap: bytesAtFirstCap, ms_at_first_cap: msAtFirstCap,
+      tokens_capped: tokensCapped, errors: errors, truncated: truncated, ms: Date.now() - t0
+    };
+  },
+
+
   // budgetMs: süre bütçesi (bitince kısmi sonuç döner), maxTotalMb: toplam üst sınır, maxHits: eşleşme üst sınırı
   scan(budgetMs, maxTotalMb, maxHits) {
     const t0 = Date.now();

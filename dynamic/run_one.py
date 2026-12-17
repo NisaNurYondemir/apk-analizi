@@ -55,8 +55,44 @@ SCAN_MAX_MB = 512
 SCAN_BUDGET_MS = 35000   # ajan içindeki tarama bu sürede kısmi sonuçla döner
 SCAN_TIMEOUT_S = 50
 SCAN_MAX_HITS = 3000
+SCAN_MAX_TOKENS = 50000   # v2: benzersiz URL belirteci üst sınırı (aşılırsa tokens_capped kaydedilir)
 # Uygulamanın kendisinin yazabildiği yerler: buradan yüklenen kod D2 için adaydır
 WRITABLE_PREFIXES = ("/data/data/", "/data/user/", "/sdcard/", "/storage/", "/data/local/tmp/")
+
+# ---------------------------------------------------------------- v2 ayarları (ON_KAYIT.md §2)
+# Tüm v2 koşularında aynı; her meta.json'a "v2_config" olarak yazılır. Pilotta kapatılan bir
+# değişiklik burada False yapılır ve ON_KAYIT.md §9'a yazılır.
+V2_CONFIG = {
+    "version": "v2",
+    "monkey_pct": {"touch": 60, "motion": 20, "appswitch": 10, "pinchzoom": 5, "majornav": 5,
+                   "trackball": 0, "nav": 0, "anyevent": 0, "syskeys": 0,
+                   "rotation": 0, "flip": 0, "permission": 0},
+    "monkey_throttle_ms": 400,
+    "foreground_watchdog": True, "foreground_check_s": 5,
+    "trigger_accessibility": True, "trigger_notification_listener": True, "trigger_sms_role": True,
+    "trigger_sms": True, "trigger_call": True, "trigger_broadcasts": True,
+    "datadir_code_hash": True,
+    "scan_v2": True, "scan_first_hits": SCAN_MAX_HITS, "scan_budget_ms": SCAN_BUDGET_MS,
+    "scan_max_mb": SCAN_MAX_MB,
+    "block_ports": [25, 465, 587, 6667],
+    # Tetikleyici zamanlaması (uygulama başlangıcından sn); 60/120/170 ölçüm anlarından uzak
+    "schedule": {"grant": 5, "sms1": 30, "sms2": 45, "broadcasts": 90, "call": 100, "call_end": 112,
+                 "sms3": 140},
+}
+HOST_ID = None
+CODE_EXT = (".dex", ".jar", ".apk", ".so", ".odex", ".vdex")
+
+
+def git_commit() -> dict:
+    try:
+        h = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True,
+                           text=True, timeout=10).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--untracked-files=no",
+                                "--", "dynamic", "static"], capture_output=True, text=True,
+                               timeout=10).stdout.strip()
+        return {"git_commit": h, "git_dirty": bool(dirty)}
+    except Exception as e:  # noqa: BLE001
+        return {"git_commit": None, "git_error": str(e)}
 
 
 def notify(text: str) -> None:
@@ -331,6 +367,24 @@ def package_name(data: bytes) -> str | None:
             "services": a.get_services()[:20],
             "receivers": a.get_receivers()[:20],
         })
+        # v2: tetikleyiciler için izinle korunan servisler ve SMS_DELIVER alıcısı
+        ns = "{http://schemas.android.com/apk/res/android}"
+        acc, nls, sms_deliver = [], [], False
+        try:
+            xml = a.get_android_manifest_xml()
+            for s in xml.iter("service"):
+                perm, name = s.get(ns + "permission"), s.get(ns + "name")
+                if perm == "android.permission.BIND_ACCESSIBILITY_SERVICE" and name:
+                    acc.append(name)
+                elif perm == "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" and name:
+                    nls.append(name)
+            for act in xml.iter("action"):
+                if act.get(ns + "name") == "android.provider.Telephony.SMS_DELIVER":
+                    sms_deliver = True
+        except Exception as e:  # noqa: BLE001
+            MANIFEST_INFO["v2_manifest_error"] = repr(e)[:200]
+        MANIFEST_INFO.update({"accessibility_services": acc, "notification_listeners": nls,
+                              "sms_deliver": sms_deliver})
         return a.get_package()
     except Exception:
         return None
@@ -563,6 +617,214 @@ def app_pids(adb: Adb, pkg: str) -> dict[int, str]:
     return res
 
 
+# ---------------------------------------------------------------- v2 yardımcıları
+
+def setup_port_block(adb: Adb, meta: dict) -> None:
+    """Kontrollü ağ (hoca md. 8): yalnız SMTP/IRC çıkış portları kapatılır (IPv4+IPv6),
+    diğer trafik serbest. Her port ayrı kural: engellenen paket sayısı port başına okunur.
+    Snapshot dönüşü kuralları sıfırlar; her koşuda yeniden kurulur."""
+    res = {}
+    for tool in ("iptables", "ip6tables"):
+        for port in V2_CONFIG["block_ports"]:
+            out = adb.sh(f"{tool} -I OUTPUT -p tcp --dport {port} -j REJECT --reject-with tcp-reset "
+                         f"2>&1 && echo OK", timeout=20).strip()
+            res[f"{tool}:{port}"] = "ok" if out.endswith("OK") else out[-120:]
+    meta["port_block_setup"] = res
+    bad = [k for k, v in res.items() if v != "ok"]
+    if any(k.startswith("iptables:") for k in bad):
+        meta["errors"].append({"stage": "port_block", "error": f"kural kurulamadı: {bad}"})
+
+
+def read_port_block(adb: Adb, meta: dict) -> None:
+    counts = {}
+    for tool in ("iptables", "ip6tables"):
+        txt = safe_sh(adb, f"{tool} -L OUTPUT -v -n -x", 20, meta)
+        for line in txt.splitlines():
+            m = re.match(r"\s*(\d+)\s+(\d+)\s+REJECT\s+tcp.*dpt:(\d+)", line)
+            if m and int(m.group(3)) in V2_CONFIG["block_ports"]:
+                counts[f"{tool}:{m.group(3)}"] = int(m.group(1))
+    meta["port_block_packets"] = counts
+    meta["port_block_total"] = sum(counts.values())
+
+
+def datadir_code(adb: Adb, pkg: str, meta: dict, label: str, out: Path) -> None:
+    """D2 için Frida'dan bağımsız ölçüm: uygulama veri dizinlerindeki kod dosyalarını listeler ve
+    hash'ler (root). Çıktı: datadir_code_<label>.txt satırları 'sha256  boyut  yol'."""
+    dirs = f"/data/data/{pkg} /data/user_de/0/{pkg} /sdcard/Android/data/{pkg} /sdcard/Android/obb/{pkg}"
+    names = " -o ".join(f"-iname '*{e}'" for e in CODE_EXT)
+    cmd = (f"for d in {dirs}; do [ -d $d ] && find $d -type f \\( {names} \\) 2>/dev/null; done | "
+           f"while read f; do echo \"$(sha256sum \"$f\" | cut -d' ' -f1)  $(stat -c %s \"$f\")  $f\"; done")
+    t = time.time()
+    txt = safe_sh(adb, cmd, 120, meta)
+    (out / f"datadir_code_{label}.txt").write_text(txt, encoding="utf-8")
+    meta.setdefault("datadir_code", {})[label] = {"n_files": len([l for l in txt.splitlines() if l.strip()]),
+                                                  "s": round(time.time() - t, 2)}
+
+
+def _component(pkg: str, name: str) -> str:
+    if name.startswith("."):
+        name = pkg + name
+    elif "." not in name:
+        name = f"{pkg}.{name}"
+    return f"{pkg}/{name}"
+
+
+def resumed_package(adb: Adb) -> str | None:
+    try:
+        txt = adb.sh("dumpsys activity activities | grep -m1 mResumedActivity", timeout=15)
+    except subprocess.TimeoutExpired:
+        return None
+    m = re.search(r"ActivityRecord\{\S+ \S+ ([^/\s]+)/", txt)
+    return m.group(1) if m else ""
+
+
+class V2Driver:
+    """Koşu sırasında tetikleyicileri zamanında uygular ve uygulamayı ön planda tutar.
+    Her tetikleyicinin sonucu meta['triggers'] içine, ön plan istatistiği meta['foreground']'a yazılır."""
+
+    def __init__(self, adb: Adb, pkg: str, meta: dict, t0: float, has_launcher: bool):
+        self.adb, self.pkg, self.meta, self.t0 = adb, pkg, meta, t0
+        self.has_launcher = has_launcher
+        self.stop = threading.Event()
+        self.trig = meta.setdefault("triggers", {})
+        self.fg = meta.setdefault("foreground", {"checks": 0, "in_foreground": 0, "relaunches": 0,
+                                                 "not_fg_samples": {}})
+        self.thread = threading.Thread(target=self.loop, daemon=True)
+
+    def el(self) -> float:
+        return round(time.time() - self.t0, 1)
+
+    def rec(self, name: str, **kv) -> None:
+        kv["t"] = self.el()
+        self.trig[name] = kv
+
+    def sh(self, cmd: str, timeout=30) -> str:
+        try:
+            return self.adb.sh(cmd, timeout=timeout).strip()
+        except subprocess.TimeoutExpired:
+            return "zaman aşımı"
+
+    def emu(self, *args) -> str:
+        try:
+            return self.adb.run("emu", *args, timeout=20).strip()
+        except subprocess.TimeoutExpired:
+            return "zaman aşımı"
+
+    # --- tetikleyiciler
+    def grant(self) -> None:
+        mi, pkg = MANIFEST_INFO, self.pkg
+        if V2_CONFIG["trigger_accessibility"]:
+            comps = [_component(pkg, s) for s in mi.get("accessibility_services") or []]
+            if comps:
+                self.sh("settings put secure enabled_accessibility_services " + ":".join(comps))
+                self.sh("settings put secure accessibility_enabled 1")
+                time.sleep(2)
+                dump = self.sh("dumpsys accessibility | grep -i -c " + pkg, 20)
+                got = self.sh("settings get secure enabled_accessibility_services")
+                self.rec("accessibility", applicable=True, components=comps,
+                         applied=all(c in got for c in comps),
+                         bound=dump.isdigit() and int(dump) > 0)
+            else:
+                self.rec("accessibility", applicable=False)
+        if V2_CONFIG["trigger_notification_listener"]:
+            comps = [_component(pkg, s) for s in mi.get("notification_listeners") or []]
+            if comps:
+                outs = [self.sh(f"cmd notification allow_listener {c}") for c in comps]
+                got = self.sh("settings get secure enabled_notification_listeners")
+                self.rec("notification_listener", applicable=True, components=comps,
+                         applied=all(c in got for c in comps), out=[o[-100:] for o in outs if o])
+            else:
+                self.rec("notification_listener", applicable=False)
+        if V2_CONFIG["trigger_sms_role"]:
+            if mi.get("sms_deliver"):
+                out = self.sh(f"cmd role add-role-holder android.app.role.SMS {pkg}")
+                holders = self.sh("cmd role get-role-holders android.app.role.SMS 2>/dev/null || "
+                                  "dumpsys role | grep -A3 android.app.role.SMS")
+                self.rec("sms_role", applicable=True, applied=pkg in holders, out=out[-150:])
+            else:
+                self.rec("sms_role", applicable=False)
+
+    def sms(self, name: str, text: str) -> None:
+        out = self.emu("sms", "send", "5551230001", text)
+        self.rec(name, applied=out.startswith("OK"), out=out[-80:])
+
+    def broadcasts(self) -> None:
+        res = {}
+        for act in ("android.intent.action.BOOT_COMPLETED", "android.net.conn.CONNECTIVITY_CHANGE"):
+            out = self.sh(f"am broadcast -a {act} -p {self.pkg}")
+            res[act.rsplit(".", 1)[-1]] = "Broadcast completed" in out
+        self.rec("broadcasts", applied=all(res.values()), detail=res)
+
+    def call(self) -> None:
+        out = self.emu("gsm", "call", "5551230002")
+        self.rec("call", applied=out.startswith("OK"), out=out[-80:])
+
+    def call_end(self) -> None:
+        out = self.emu("gsm", "cancel", "5551230002")
+        self.rec("call_end", applied=out.startswith("OK"), out=out[-80:])
+
+    # --- ön plan bekçisi
+    def check_foreground(self) -> None:
+        top = resumed_package(self.adb)
+        if top is None:
+            return
+        self.fg["checks"] += 1
+        if top == self.pkg:
+            self.fg["in_foreground"] += 1
+            return
+        key = top or "?"
+        self.fg["not_fg_samples"][key] = self.fg["not_fg_samples"].get(key, 0) + 1
+        if not V2_CONFIG["foreground_watchdog"]:
+            return
+        if self.has_launcher:
+            self.sh(f"monkey -p {self.pkg} -c android.intent.category.LAUNCHER 1", 20)
+        else:
+            act = next((a for a in self.meta.get("launch_tried", []) if a.startswith("activity:")), None)
+            if not act:
+                return  # başlatılabilir aktivite yok (servis/receiver tabanlı): yeniden başlatma uygulanamaz
+            self.sh(f"am start -n {self.pkg}/{act.split(':', 1)[1]}", 20)
+        self.fg["relaunches"] += 1
+
+    def loop(self) -> None:
+        sch = V2_CONFIG["schedule"]
+        plan = []
+        if any(V2_CONFIG[k] for k in ("trigger_accessibility", "trigger_notification_listener", "trigger_sms_role")):
+            plan.append((sch["grant"], self.grant))
+        if V2_CONFIG["trigger_sms"]:
+            plan += [(sch["sms1"], lambda: self.sms("sms1", "Your verification code is 482913")),
+                     (sch["sms2"], lambda: self.sms("sms2", "Bank: payment of 120.00 approved")),
+                     (sch["sms3"], lambda: self.sms("sms3", "Hi, call me back when you can"))]
+        if V2_CONFIG["trigger_broadcasts"]:
+            plan.append((sch["broadcasts"], self.broadcasts))
+        if V2_CONFIG["trigger_call"]:
+            plan += [(sch["call"], self.call), (sch["call_end"], self.call_end)]
+        plan.sort(key=lambda x: x[0])
+        next_fg = V2_CONFIG["foreground_check_s"]
+        while not self.stop.is_set():
+            el = time.time() - self.t0
+            while plan and plan[0][0] <= el:
+                _, fn = plan.pop(0)
+                try:
+                    fn()
+                except Exception as e:  # noqa: BLE001
+                    self.meta["errors"].append({"stage": "trigger", "error": repr(e)[:200]})
+            if el >= next_fg:
+                next_fg += V2_CONFIG["foreground_check_s"]
+                try:
+                    self.check_foreground()
+                except Exception as e:  # noqa: BLE001
+                    self.meta["errors"].append({"stage": "foreground", "error": repr(e)[:200]})
+            self.stop.wait(0.5)
+        for at, fn in plan:  # zamanı gelmeden koşu bittiyse kayda geçsin
+            self.trig.setdefault(getattr(fn, "__name__", str(at)), {"applied": False, "reason": "koşu bitti"})
+
+    def finish(self) -> None:
+        self.stop.set()
+        self.thread.join(30)
+        f = self.fg
+        f["ratio"] = round(f["in_foreground"] / f["checks"], 3) if f["checks"] else None
+
+
 # ---------------------------------------------------------------- tek APK
 
 def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_root: Path) -> dict:
@@ -575,11 +837,12 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
     out.mkdir(parents=True, exist_ok=True)
     meta = {"sha256": sha, "source": source, "serial": adb.serial, "duration_s": duration,
             "started": now_iso(), "errors": [], "timings_s": {}, "snapshots": [],
-            "status": "running"}
+            "status": "running", "host_id": HOST_ID, "v2_config": V2_CONFIG, **git_commit()}
     file_events: list[dict] = []
     procs: list[subprocess.Popen] = []
     session = None
     monkey_log = None
+    driver = None
     host = psutil.Process() if psutil else None
     if host:
         host.cpu_percent(None)
@@ -594,11 +857,14 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
     try:
         log("snapshot'a dönülüyor")
         timed("restore", restore_clean, adb, meta)
+        timed("port_block", setup_port_block, adb, meta)
         log("APK kuruluyor")
         pkg = timed("install", install, adb, data, sha, meta)
         log(f"kuruldu: {pkg}")
         meta["package"] = pkg
         meta["manifest"] = dict(MANIFEST_INFO)
+        if V2_CONFIG["datadir_code_hash"]:
+            timed("datadir_start", datadir_code, adb, pkg, meta, "start", out)
 
         # Ağ yakalama ve Frida sunucusu
         adb.sh(f"rm -f {PCAP_DEV}")
@@ -727,7 +993,8 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
         seed = int(sha[:8], 16)
         monkey_log = open(out / "monkey.log", "wb")  # finally içinde kapatılır
         procs.append(adb.popen(
-            f"monkey -p {pkg} -s {seed} --throttle 400 --pct-syskeys 0 "
+            f"monkey -p {pkg} -s {seed} --throttle {V2_CONFIG['monkey_throttle_ms']} "
+            + " ".join(f"--pct-{k} {v}" for k, v in V2_CONFIG["monkey_pct"].items()) + " "
             f"--ignore-crashes --ignore-timeouts --ignore-security-exceptions -v 100000",
             stdout=monkey_log))
 
@@ -749,6 +1016,8 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
                 f"sleep 0.4; done"))
         else:
             meta["ui_driver"] = "monkey"
+        driver = V2Driver(adb, pkg, meta, t0, has_launcher=meta["ui_driver"] == "monkey")
+        driver.thread.start()
 
         def wait_until(sec):
             left = t0 + sec - time.time()
@@ -785,7 +1054,7 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
 
                 def worker():
                     try:
-                        box["res"] = exports.scan(SCAN_BUDGET_MS, SCAN_MAX_MB, SCAN_MAX_HITS)
+                        box["res"] = exports.scan2(SCAN_BUDGET_MS, SCAN_MAX_MB, SCAN_MAX_HITS, SCAN_MAX_TOKENS)
                     except Exception as e:
                         box["err"] = str(e)
 
@@ -798,10 +1067,22 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
                     snap["scan_error"] = box["err"]
                 else:
                     res = box["res"]
+                    # v2(b): v1 kuralı (ilk 3000 eşleşme) v1 ile aynı dosya biçiminde
+                    v1like = {"snippets": res["snippets"], "source": res.get("source"),
+                              "hits": min(res["hits"], SCAN_MAX_HITS),
+                              "truncated": bool(res["first_cap_reached"] or res["truncated"]),
+                              "bytes_scanned": res["bytes_at_first_cap"] if res["first_cap_reached"]
+                              else res["bytes_scanned"], "rule": "v1_first_hits"}
                     (out / f"strings_{label}.json").write_text(
-                        json.dumps(res, ensure_ascii=False), encoding="utf-8")
+                        json.dumps(v1like, ensure_ascii=False), encoding="utf-8")
+                    # v2(a): tüm eşleşmelerden benzersiz URL belirteçleri
+                    (out / f"strings_all_{label}.json").write_text(json.dumps(
+                        {k: v for k, v in res.items() if k != "snippets"}, ensure_ascii=False),
+                        encoding="utf-8")
                     snap.update({k: res.get(k) for k in ("hits", "bytes_scanned", "ms", "errors",
-                                                         "truncated", "ranges_visited", "ranges_total")})
+                                                         "truncated", "ranges_visited", "ranges_total",
+                                                         "first_cap_reached", "tokens_capped")})
+                    snap["n_tokens"] = len(res.get("tokens") or [])
                 log(f"{label}: tarama {round(time.time() - ts, 1)} sn, "
                     f"{snap.get('scan_error') or str(snap.get('hits')) + ' eşleşme, ' + str(round((snap.get('bytes_scanned') or 0) / 2**20)) + ' MB'}")
                 snap["scan_s"] = round(time.time() - ts, 2)
@@ -817,12 +1098,17 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
         meta["observed_s"] = round(time.time() - t0, 1)
 
         log("süre doldu, veriler toplanıyor")
+        if driver:
+            driver.finish()
         stop_spawn.set()
         safe_sh(adb, "pkill -f com.android.commands.monkey", 30, meta)
         safe_sh(adb, "pkill -f 'input tap'; pkill -f 'while true'", 30, meta)
         safe_sh(adb, "pkill -INT tcpdump", 30, meta)
         time.sleep(2)
         (out / "crash.log").write_text(safe_sh(adb, "logcat -b crash -d", 30, meta), encoding="utf-8")
+        read_port_block(adb, meta)
+        if V2_CONFIG["datadir_code_hash"]:
+            timed("datadir_end", datadir_code, adb, pkg, meta, "end", out)
         log("ağ kaydı alınıyor")
         try:
             adb.run("pull", PCAP_DEV, str(out / "net.pcap"), timeout=180)
@@ -869,6 +1155,9 @@ def analyze(adb: Adb, sha: str, data: bytes, source: str, duration: int, out_roo
         meta["errors"].append({"stage": "unexpected", "error": repr(e),
                                "trace": traceback.format_exc()[-1500:]})
     finally:
+        if driver and not driver.stop.is_set():
+            driver.finish()
+
         def frida_cleanup():
             try:
                 dev = frida.get_device_manager().get_device(adb.serial, timeout=5)
@@ -931,7 +1220,8 @@ def main() -> None:
     g.add_argument("--list")
     ap.add_argument("--serial", default="emulator-5554")
     ap.add_argument("--duration", type=int, default=180)
-    ap.add_argument("--out", default=str(ROOT / "runs"))
+    ap.add_argument("--out", default=str(ROOT / "runs_v2"))
+    ap.add_argument("--host-id", required=True, choices=["nisa", "isil"])
     ap.add_argument("--spawn-gating", action="store_true")
     ap.add_argument("--launch", choices=["attach", "spawn"], default="attach")
     ap.add_argument("--avd", default="bmt440_base")
@@ -948,7 +1238,11 @@ def main() -> None:
     SPAWN_GATING = args.spawn_gating
     LAUNCH_MODE = args.launch
 
+    global HOST_ID
+    HOST_ID = args.host_id
     out_root = Path(args.out)
+    if out_root.resolve() == (ROOT / "runs").resolve():
+        raise SystemExit("v2 kodu runs/ (v1 verisi) altına yazamaz; --out runs_v2 kullanın")
     out_root.mkdir(parents=True, exist_ok=True)
     adb = Adb(args.serial)
 
@@ -1007,9 +1301,9 @@ def main() -> None:
         # Takip modu: liste dosyası her APK'dan önce yeniden okunur; sonradan eklenen benign'ler de koşar.
         # Sıra: hiç denenmemiş benign -> hiç çalışmamış diğerleri -> failed/partial yeniden deneme.
         # Bir sha bu oturumda en fazla bir kez denenir (sonsuz yeniden deneme olmasın).
-        # Liste tükenince bekler; ROOT/BENIGN_BITTI varsa ve yapılacak kalmadıysa biter.
+        # Liste tükenince bekler; ROOT/V2_BITTI varsa ve yapılacak kalmadıysa biter.
         attempted: set[str] = set()
-        done_flag = ROOT / "BENIGN_BITTI"
+        done_flag = ROOT / "V2_BITTI"
         n = 0
         last_wait_msg = 0.0
         while True:
@@ -1036,15 +1330,14 @@ def main() -> None:
                     break
                 if time.time() - last_wait_msg > 600:
                     print(f"{datetime.now():%H:%M} kuyrukta yeni APK yok, bekleniyor "
-                          f"(bitirmek için BENIGN_BITTI dosyası)", flush=True)
+                          f"(bitirmek için V2_BITTI dosyası)", flush=True)
                     last_wait_msg = time.time()
                 time.sleep(60)
                 continue
 
             def prio(item):
-                s, st = item
-                benign = (DATA / "benign_apks" / f"{s}.apk").exists()
-                return (0 if benign and st == "never" else 1 if st == "never" else 2 if benign else 3)
+                # v2: kuyruk sırası korunur (seed 440 ile dengeli sıralandı); önce hiç denenmemişler
+                return 0 if item[1] == "never" else 1
 
             sha = min(pending, key=prio)[0]  # min kararlı: aynı öncelikte liste sırası korunur
             attempted.add(sha)
