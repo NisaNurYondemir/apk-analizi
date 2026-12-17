@@ -103,4 +103,10 @@ McNemar ile p<0,05 artar VE (ii) yalnız-D AUC farkının (v2(b) − v1) %95 GA'
 
 ## 9. Değişiklik günlüğü
 
-- (boş — pilot sonrası kapatılan değişiklikler buraya yazılır)
+- 2026-12-18: Veri aktarımı kuralı değişti (proje sahibi onayı): USB/flash kullanılabilir. Işıl'ın kuyruğundaki
+  APKPure benign dosyaları (`isil_apkpure/`, 16 APK + split'ler = 152 dosya, 1760 MB) ve F-Droid benign dosyaları
+  (`isil_fdroid/`, 128 APK, 1044 MB) flash diskle fiziksel olarak aktarıldı. Kaynak tarafta (Nisa) her dosyanın SHA-256'sı
+  doğrulandı; alıcı tarafta `isil_apkpure_manifest.csv` ve `isil_apk_listesi.csv` ile doğrulanır, eksik/uyuşmayan
+  dosyalar §4'e göre Nisa'nın kuyruğuna taşınır. Makineler arası APK dağıtımı değişmedi (takas önerisi uygulanmadı).
+  Malware flash diske konmadı; her iki makineye yalnız MalwareBazaar'dan SHA-256 ile gelir.
+- (pilot sonrası kapatılan değişiklikler buraya yazılır)
