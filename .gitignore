@@ -19,3 +19,8 @@ tools/apkeep
 __pycache__/
 *.bak*
 .env
+
+# v2
+teslim_belgeleri/
+isil_apkpure/
+runs_v2/
