@@ -114,3 +114,21 @@ McNemar ile p<0,05 artar VE (ii) yalnız-D AUC farkının (v2(b) − v1) %95 GA'
   Monkey çalışamıyor, v1'deki dokunma döngüsü kullanılıyor; SMS tetikleyicisi sistem klavyesinin tenor.com trafiğini
   doğuruyor ve tüm APK'larda D1_net'e +1 ekleyebiliyor (whitelist dondurulduğu için eklenmedi); kontrol APK'sı v2(b)'de
   yüksek D1/D4 veriyor (v1 tabanı aynı kontrol koşularından çıkarıldığı için v1'de 0'dı).
+- 2026-12-18 ana koşu (sonuç görülmeden yazıldı; ayar değişikliği yok):
+  - Kod: Nisa'nın ilk 16 koşusu commit 858bfb0, kalan Nisa koşuları ve Işıl'ın tüm koşuları d391263. İki commit arasındaki tek
+    fark `tools/env_check.py` (koşu kodu, agent.js, whitelist aynı). Hiçbir koşuda git_dirty yok.
+  - Makine farkı: emülatör 37.1.11.0 (Nisa) / 37.3.10.0 (Işıl); adb 37.0.1 / 36.0.0. AVD, imaj rev 16, frida-server,
+    whitelist.json hash'i iki makinede aynı (env_check). Bu fark §7 köprü kümesi ve host testleriyle raporlanır.
+  - 09:00 kesimi: Nisa'da aşama 2'den 12, Işıl'da 37 APK hiç koşmadı (aşama 1 iki makinede tamam). Partial/failed olanlar iki
+    makinede de bir kez, aynı ayarla yeniden denendi (Nisa 15: 8 ok, 7 partial; Işıl 13: 5 ok'a döndü, son durum 5 partial +
+    3 failed). Eski denemeler `runs_v2/_eski/` altında saklı; analiz son denemeyi kullanır.
+  - Gece bekçisi (`tools/bekci.py`) hiç yeniden başlatma yapmadı.
+  - Işıl'ın pcap'leri makineden çıkarılmadı (indirilmiş yük içerebilir). Yerine `tools/pcap_ozet.py` ile analyze_pcap çıktısı
+    (alan adları, SNI/Host, akışlar, sayaçlar; yük yok) JSON olarak taşındı; `analyze_pcap(.json)` bunu okur. 40 Nisa pcap'inde
+    pcap ve JSON yolu birebir aynı sonucu verdi. Ölçüm tanımı değişmedi.
+  - Birleştirme: Işıl'ın koşuları `runs_v2/` altına kopyalandı; köprü kümesinin Işıl kopyaları `runs_v2_kopru_isil/` altında.
+  - Analiz sırası kullanıcı talimatıyla: §7 makine etkisi, §6.1–6.4, §6.5, (§8 gereği keşifsel) Tablo 6.1 v2 ile; sonra
+    "sonradan eklendi" etiketli kestirme testi ve RQ1 Holm/0-0 analizi.
+  - Sonuç görüldükten sonra eklenen (keşifsel, karar kuralını değiştirmez): tenor.com duyarlılık analizi (SMS tetikleyicisinin
+    klavye uygulaması üzerinden ürettiği alan D1'den çıkarılarak any-D>0 ve yalnız-D AUC yeniden hesaplandı;
+    `results_v2/duyarlilik_tenor.txt`). Whitelist değiştirilmedi.

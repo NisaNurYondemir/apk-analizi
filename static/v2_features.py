@@ -109,9 +109,10 @@ def main():
         DF.MEM_CACHE[r["sha256"]] = mn
         hosts |= mn[0].hosts
     mem_base["all_hosts"] = hosts
-    rows = []
+    rows, nets = [], []
     for _, r in df.iterrows():
         d, _n = DF.compute_row(r, wl, base, mem_base)
+        nets.append(_n)
         d["mode"] = a.mode
         if a.mode == "a":
             st = DF.read_json(r.get("static_json"), None)
@@ -127,6 +128,10 @@ def main():
         rows.append(d)
     out = pd.DataFrame(rows)
     out.to_csv(os.path.join(a.out, "features_D.csv"), index=False)
+    pd.DataFrame(nets).to_csv(os.path.join(a.out, "features_net.csv"), index=False)
+    rc = [c for c in ("sha256", "label", "group", "family", "first_submission", "observed_s", "n_errors",
+                      "scan_capped_any", "source") if c in df.columns]
+    df[rc].to_csv(os.path.join(a.out, "runs_table.csv"), index=False)
     pd.DataFrame(excl).to_csv(os.path.join(a.out, "excluded.csv"), index=False)
     print(f"mode {a.mode}: {len(out)} koşu, {len(excl)} dışlanan -> {a.out}")
 
