@@ -101,6 +101,8 @@ def analyze_pcap(path):
       flows: {(local_ip, lport, remote_ip, rport, proto): {...}},
       dns_answers: {qname: set(ip)}, n_packets, error
     """
+    if str(path).endswith(".json"):
+        return summary_from_json(path)
     out = {"dns_queries": [], "dns_answers": {}, "sni": set(), "http_hosts": set(),
            "flows": {}, "n_packets": 0, "error": ""}
     try:
@@ -197,3 +199,25 @@ def analyze_pcap(path):
                     out["http_hosts"].add(h)
     out["locals"] = sorted(locals_)
     return out
+
+
+# ---- pcap özeti (v2): pcap'in kendisi (yük baytları) makineden çıkmasın diye analyze_pcap çıktısı JSON olarak
+# taşınır. İçinde yalnız alan adları, SNI/Host, akış anahtarları ve sayaçlar var; yük yok. analyze_pcap(.json)
+# bu dosyayı okur ve pcap'ten okunmuş haliyle birebir aynı yapıyı döndürür.
+def summary_to_json(out):
+    return {"dns_queries": list(out["dns_queries"]),
+            "dns_answers": {k: sorted(v) for k, v in out["dns_answers"].items()},
+            "sni": sorted(out["sni"]), "http_hosts": sorted(out["http_hosts"]),
+            "flows": [[list(k), v] for k, v in out["flows"].items()],
+            "n_packets": out["n_packets"], "error": out["error"], "locals": out.get("locals", [])}
+
+
+def summary_from_json(path):
+    import json
+    with open(path, encoding="utf-8") as f:
+        j = json.load(f)
+    return {"dns_queries": j["dns_queries"],
+            "dns_answers": {k: set(v) for k, v in j["dns_answers"].items()},
+            "sni": set(j["sni"]), "http_hosts": set(j["http_hosts"]),
+            "flows": {tuple(k): v for k, v in j["flows"]},
+            "n_packets": j["n_packets"], "error": j["error"], "locals": j.get("locals", [])}

@@ -130,7 +130,7 @@ def _run_files(run_dir):
         out[f"n_maps_{lab}"] = len(maps)
     out["file_events"] = p("file_events.json")
     out["broadcasts"] = p("broadcasts.txt")
-    out["net_pcap"] = p("net.pcap")
+    out["net_pcap"] = p("net.pcap") or p("net_pcap.json")   # v2: Işıl koşularında yalnız özet var
     return out
 
 
