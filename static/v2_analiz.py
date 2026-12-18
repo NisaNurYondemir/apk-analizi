@@ -33,6 +33,14 @@ CLS = {1: "malware", 0: "benign"}
 md_lines = []
 
 
+def mdtable(piv):
+    cols = [" ".join(str(x) for x in (c if isinstance(c, tuple) else (c,))) for c in piv.columns]
+    lines = ["| küme | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+    for i, row in piv.iterrows():
+        lines.append(f"| {i} | " + " | ".join("" if pd.isna(v) else f"{v:.3f}" for v in row.values) + " |")
+    return "\n".join(lines)
+
+
 def md(s=""):
     md_lines.append(s)
     print(s, flush=True)
@@ -442,11 +450,11 @@ def table61(v2ok_stage):
     piv = r.pivot_table(index="set", columns=["veri", "model"], values="f1")
     md("F1 (ortalama):")
     md()
-    md(piv.round(3).to_markdown())
+    md(mdtable(piv))
     md()
     md("OOF AUC:")
     md()
-    md(r.pivot_table(index="set", columns=["veri", "model"], values="auc_oof").round(3).to_markdown())
+    md(mdtable(r.pivot_table(index="set", columns=["veri", "model"], values="auc_oof")))
     md()
     md("## 7. Kestirme testi — sonradan eklendi (keşifsel)")
     md()

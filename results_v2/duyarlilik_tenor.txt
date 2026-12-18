@@ -1,0 +1,1 @@
+tenor.com haric (sonradan eklendi): AUC v1 0.728, v2(b) 0.810, fark +0.081 %95 GA [-0.004, +0.165]

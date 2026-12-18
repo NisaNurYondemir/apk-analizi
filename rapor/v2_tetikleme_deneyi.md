@@ -1,5 +1,24 @@
 # v2: Tetikleme deneyi
 
+## Özet tablo
+
+| # | Analiz | Küme | Sonuç | Durum |
+|---|---|---|---|---|
+| 1 | Makine etkisi (Δ host'a göre, köprü kümesi) | Aşama 1, n = 200 | 12 testin hiçbirinde p<0,05 yok; köprüde D2, D3, D5 büyük ölçüde eşit | Önceden kayıtlı |
+| 2a | Malware en az bir D>0, v1 → v2(b) | Aşama 1 | %56,9 → %90,2; McNemar p = 1·10⁻⁹ | Önceden kayıtlı |
+| 2b | Benign en az bir D>0, v1 → v2(b) | Aşama 1 | %64,3 → %77,6; p = 0,002 | Önceden kayıtlı |
+| 2c | Ağ alanı görülen, malware / benign | Aşama 1 | %22,5 → %59,8 / %18,4 → %34,7 | Önceden kayıtlı |
+| 2d | Wilcoxon, tetikleme etkisi (Holm) | Aşama 1 | Anlamlı: malware D1 (r = +0,78), D4 (+0,59); benign D1 (+0,49). D2, D3: yok | Önceden kayıtlı |
+| 2e | Wilcoxon, ölçüm etkisi v2(a) − v2(b) | Aşama 1 | D1 ve D4 iki sınıfta artıyor (r = +0,58 … +0,97) | Önceden kayıtlı |
+| 3 | Yalnız-D AUC v1 / v2(b) / v2(a) | Aşama 1 | 0,725 / **0,827** / 0,807; fark v2(b) − v1 = +0,102 [+0,015; +0,189] | Önceden kayıtlı |
+| — | **Karar kuralı** | Aşama 1 | (i) ve (ii) sağlandı → **H1 desteklendi** | Önceden kayıtlı |
+| 4 | Tablo 6.1 (a)–(f), v2 verisi | Aşama 1+2, n = 496 | Değişmedi: statik F1 ≈ 0,92–0,94; yalnız-D AUC 0,79 (v1: 0,80) | Sonradan eklendi |
+| 4b | Yalnız-D AUC, eşli | Aşama 1+2, n = 491 | 0,780 → 0,799; fark +0,019 [−0,030; +0,068] | Sonradan eklendi |
+| 4c | Yalnız-D AUC, eşli | Aşama 2, n = 291 | 0,849 → 0,828; fark −0,021 [−0,073; +0,033] | Sonradan eklendi |
+| 5 | Kestirme testi, (a)/(e)/(f) | v1 ve v2(b) | F1 0,02–0,04 düşüyor; AUC ≥ 0,98 kalıyor | Sonradan eklendi |
+| 6 | RQ1: Holm, etki büyüklüğü, 0/0 ayrı | v1, n = 557 | D1, D4, D5 alt skorları anlamlı (r = 0,12–0,22; oranlarda 0,49–0,54); D2, D3 değil. D4_ratio'da 0/0 benign'de daha sık (%38 / %29, p = 0,025) | Sonradan eklendi |
+| 7 | tenor.com duyarlılığı | Aşama 1 | Malware %56,9 → %84,3 (p = 2·10⁻⁷); AUC farkı +0,081 [−0,004; +0,165] | Sonradan eklendi |
+
 ## 1. Amaç
 
 v1'de malware APK'ların önemli bir kısmında beş uyuşmazlık skorunun hepsi sıfır çıktı (D1–D5). Bunun nedeni olarak
@@ -193,15 +212,95 @@ Whitelist dondurulduğu için ana analizde değiştirilmedi. tenor.com çıkarı
 
 ### 5.2 Tablo 6.1 kümeleri v2 verisiyle
 
-<!-- TABLO61 -->
+**Kurulum:**
+- Statik özellikler v1 ile aynı, çünkü APK'lar aynı.
+- Dinamik, ağ ve D sütunları v2 koşusundan alındı.
+- v2 verisi: aşama 1 ve 2'deki bütün `ok` koşular (n = 496). v1 verisi: tümü (n = 560).
+- F1 fold ortalaması (5 kat × 5 seed); AUC, OOF olasılıklarından.
+
+| Küme | v1 RF | v1 XGB | v2(b) RF | v2(b) XGB | v2(a) RF | v2(a) XGB |
+|---|---|---|---|---|---|---|
+| (a) statik | 0,924 | 0,945 | 0,919 | 0,940 | 0,919 | 0,940 |
+| (b) dinamik | 0,756 | 0,748 | 0,762 | 0,781 | 0,776 | 0,782 |
+| (c) statik + dinamik | 0,923 | 0,944 | 0,920 | 0,941 | 0,922 | 0,941 |
+| (d) yalnız D | 0,693 | 0,670 | 0,694 | 0,694 | 0,682 | 0,696 |
+| (e) hepsi | 0,927 | 0,945 | 0,924 | 0,942 | 0,920 | 0,942 |
+| (f) statik + D | 0,930 | 0,940 | 0,917 | 0,942 | 0,916 | 0,940 |
+
+**Yalnız-D OOF AUC:**
+
+| | RF | XGB |
+|---|---|---|
+| v1 | 0,797 | 0,788 |
+| v2(b) | 0,787 | 0,792 |
+| v2(a) | 0,788 | 0,805 |
+
+**Yorum:**
+- Tablo 6.1'in genel resmi değişmedi. Statik özellikler baskın (F1 ≈ 0,92–0,95).
+- Dinamik küme XGB'de biraz iyileşti (0,748 → 0,781).
+- Yalnız-D kümesi tüm veride aynı düzeyde kaldı.
+
+**Aynı APK'larla eşli karşılaştırma (sonradan eklendi):** yalnız-D, RF, aynı yöntem.
+
+| Eşli küme | n | AUC v1 → v2(b) | Fark, %95 GA | Malware en az bir D>0 | Benign en az bir D>0 |
+|---|---|---|---|---|---|
+| Aşama 1 (ön kayıtlı) | 200 | 0,725 → 0,827 | +0,102 [+0,015; +0,189] | %56,9 → %90,2 | %64,3 → %77,6 |
+| Aşama 2 | 291 | 0,849 → 0,828 | −0,021 [−0,073; +0,033] | %100 → %97,7 | %70,4 → %79,9 (p = 0,006) |
+| Aşama 1+2 | 491 | 0,780 → 0,799 | +0,019 [−0,030; +0,068] | %81,2 → %94,4 (p = 3·10⁻⁷) | %68,1 → %79,0 (p = 3·10⁻⁵) |
+
+Aşama 2 tasarım gereği v1'de bütün D'leri sıfır olan hiçbir malware içermiyor; bunların hepsi aşama 1'e alındı. Bu
+yüzden aşama 2 malware'inde artış için yer yoktu. Benign'de ise tetikleme gözlenen uyuşmazlığı artırdı ve sınıflar
+arasındaki fark daraldı.
+
+**Sonuç:** Ayırt edicilikteki artış, v1'in hiçbir şey göremediği APK'larda yoğunlaşıyor. Tüm eşli kümede (n = 491)
+yalnız-D AUC'de anlamlı bir artış yok.
 
 ### 5.3 Kestirme testi
 
-<!-- KESTIRME -->
+`s_target_sdk`, `s_apkid_*` ve androidx/profileinstaller özellikleri (a), (e) ve (f) kümelerinden çıkarıldı:
+
+| | (a) RF | (a) XGB | (e) RF | (e) XGB | (f) RF | (f) XGB |
+|---|---|---|---|---|---|---|
+| v1, tam | 0,924 | 0,945 | 0,927 | 0,945 | 0,930 | 0,940 |
+| v1, kestirmesiz | 0,897 | 0,912 | 0,891 | 0,909 | 0,893 | 0,911 |
+| v2(b), tam | 0,919 | 0,940 | 0,924 | 0,942 | 0,917 | 0,942 |
+| v2(b), kestirmesiz | 0,890 | 0,923 | 0,890 | 0,923 | 0,888 | 0,921 |
+
+(F1 değerleri.)
+
+- F1 yaklaşık 0,02–0,04 düşüyor. AUC ise 0,98–0,99 düzeyinde kalıyor (en büyük düşüş 0,007).
+- Yani bu özellikler sınıflandırmaya katkı veriyor ama sonuçları tek başına taşımıyor. Statik sınıflandırmanın
+  yüksekliği yalnız bu kestirmelerden kaynaklanmıyor.
 
 ### 5.4 RQ1: Holm düzeltmesi, etki büyüklüğü ve 0/0 kodlaması
 
-<!-- RQ1 -->
+**Yöntem:**
+- Her D sütununda malware ile benign Mann-Whitney U ile karşılaştırıldı.
+- Etki büyüklüğü r = 2U/(n₁n₂) − 1; pozitif değer malware'de daha yüksek demek.
+- Holm düzeltmesi 14 sütun üzerinde uygulandı.
+- 0/0 kodlaması: D1_ratio'da dinamik alan sayısı 0 ise, D4_ratio'da bellek URL+IP sayısı 0 ise oran tanımsızdır. Bu
+  APK'lar oran testinden çıkarıldı. 0/0 payı sınıflar arasında ayrıca Fisher testiyle karşılaştırıldı.
+
+**v1 (tüm veri, test başına n = 551–557):**
+- Holm sonrası anlamlı:
+  - D1 (r = +0,18), D1_net (+0,22), D1_mem (+0,15), D1_ip_nodns (+0,17);
+  - D4 (+0,15), D4_urls (+0,12), D4_ips (+0,18);
+  - D5 (+0,13).
+- D2 ve D3 anlamlı değil.
+- Oranlar 0/0 ayrıldığında:
+  - D1_ratio: r = +0,54, p_Holm = 2·10⁻¹⁸.
+  - D4_ratio: r = +0,49, p_Holm = 4·10⁻¹⁶.
+- 0/0 payı:
+  - D1_ratio'da sınıflar arasında aynı: %38 / %37 (p = 0,73).
+  - D4_ratio'da benign'de daha fazla: malware %29, benign %38 (p = 0,025).
+  - Yani v1'de 0/0'ın 0 olarak kodlanması D4_ratio'yu benign tarafına kaydırıyordu.
+
+**v2(b) (aşama 1+2, test başına n = 490–491):**
+- Etki büyüklükleri arttı: D1 r = +0,30, D1_net +0,33, D4 +0,24.
+- D2 ve D3 yine anlamlı değil.
+
+Etki büyüklükleri küçük ile orta arasında (|r| ≤ 0,33; oranlarda ≤ 0,54). Sınıflar arası fark gerçek, ama dağılımlar
+büyük ölçüde örtüşüyor.
 
 ## 6. Sınırlılıklar
 
@@ -220,11 +319,19 @@ Whitelist dondurulduğu için ana analizde değiştirilmedi. tenor.com çıkarı
 
 ## 7. Sonuç
 
-Ön kayıtlı deney "v1'de dinamik tetikleme yetersizdi" teşhisini destekledi:
-- Düzeltilmiş tetikleme, malware'de en az bir uyuşmazlık gözlenen APK oranını %57'den %90'a çıkardı.
+**Önceden kayıtlı soru:** "v1'de dinamik tetikleme yetersiz miydi?" **Evet** (H1 desteklendi).
+- v1'de bütün D'leri sıfır olan APK'ları da içeren aşama 1'de, düzeltilmiş tetikleme malware'de en az bir uyuşmazlık
+  gözlenen APK oranını %57'den %90'a çıkardı.
 - Ağ etkinliği görülen malware oranı %23'ten %60'a çıktı.
-- Yalnız uyuşmazlık skorlarıyla sınıflandırma AUC'si 0,73'ten 0,83'e yükseldi.
+- Yalnız-D AUC 0,73'ten 0,83'e yükseldi.
 
-Ayırt edicilikteki artış istatistiksel olarak sınırda. SMS tetikleyicisinin ürettiği bir yapaylık çıkarıldığında
-güven aralığı sıfırı içeriyor. Bu nedenle sonuç "tetikleme gözlenen davranışı açıkça artırdı; ayırt ediciliği de
-büyük olasılıkla artırdı" şeklinde ifade edilmelidir.
+**Bu sonucun sınırları** (sonradan eklenen analizlere göre):
+1. **SMS yapaylığına duyarlılık:** tenor.com çıkarılınca aşama 1'deki AUC artışının güven aralığı sıfırı içeriyor
+   (+0,08 [−0,004; +0,165]).
+2. **Genellenmiyor:** Tüm eşli kümede (n = 491) yalnız-D AUC'de anlamlı bir artış yok (+0,02 [−0,03; +0,07]). Tetikleme
+   benign'in skorlarını da yükseltiyor.
+3. **Tablo 6.1 değişmedi:** v2 verisiyle de statik özellikler baskın.
+
+**Özet:** v1'deki "her şey sıfır" sonuçlarının ana nedeni yetersiz tetiklemeydi. Tetikleme düzeltildiğinde gözlenen
+davranış açıkça arttı. Ama uyuşmazlık skorlarının malware'i benign'den ayırt etme gücü genel olarak artmadı; artış
+yalnız v1'in hiçbir şey göremediği APK'larda görüldü.

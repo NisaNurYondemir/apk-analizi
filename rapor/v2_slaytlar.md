@@ -7,8 +7,8 @@
 **Soru:** v1'de 48 malware'de bütün D'ler sıfırdı. Sebep yetersiz dinamik tetikleme miydi?
 
 **Tasarım**
-- Aynı APK'lar yeniden koşuldu ve v1 ile eşli olarak karşılaştırıldı. Analiz kümesi: 102 malware + 98 benign;
-  v1'de bütün D'leri sıfır çıkan 48 malware'in hepsi dahil.
+- Aynı APK'lar yeniden koşuldu ve v1 ile eşli olarak karşılaştırıldı.
+  - Birincil küme: aşama 1, 102 malware + 98 benign. v1'de bütün D'leri sıfır çıkan 48 malware'in hepsi dahil.
 - Hipotez, analizler ve karar kuralı koşudan önce yazıldı (`ON_KAYIT.md`). Whitelist, tabanlar ve model donduruldu.
 - Değişiklikler:
   - Monkey: olayların %94'ü dokunma/hareket. v1'de olayların yarısından fazlası nav/trackball/anyevent'ti.
@@ -26,7 +26,7 @@ raporlanacaktı.*
 
 ---
 
-## Slayt 2 — Sonuç: tetikleme gözlenen davranışı açıkça artırdı
+## Slayt 2 — Ön kayıtlı sonuç: teşhis doğrulandı
 
 | Aşama 1 (n = 200) | v1 | v2(b) | Test |
 |---|---|---|---|
@@ -36,34 +36,38 @@ raporlanacaktı.*
 | Malware D1 / D4 (Wilcoxon, Holm) | | | r = +0,78 / +0,59 |
 | Yalnız-D AUC | 0,725 | **0,827** | Fark +0,10 [+0,015; +0,189] |
 
-- **Ön kayıtlı karara göre H1 desteklendi:** v1'deki sıfırların büyük kısmı tetiklemenin yetersizliğindendi.
-- Artış malware'de benign'den büyük (D1: olasılık üstünlüğü 0,63, p = 0,001).
+- **Ön kayıtlı karar kuralının iki şartı da sağlandı: H1 desteklendi.** v1'deki sıfırların büyük kısmı tetiklemenin
+  yetersizliğindendi.
+- Artış ağ ve bellek tabanlı skorlarda (D1, D4). D2 (dinamik kod yükleme) ve D3 (bellek bölgesi) değişmedi.
 - Yeni ölçüm yöntemi (v2(a)) skorları büyüttü, ama AUC'ye katkısı yok (−0,02).
-- D2 (dinamik kod yükleme) ve D3 (bellek bölgesi) neredeyse değişmedi. Artış ağ ve bellek tabanlı skorlarda.
 
 *Grafik önerisi: malware ve benign için v1 / v2(b) "en az bir D>0" çubukları, yanında AUC ve güven aralığı.*
 
 ---
 
-## Slayt 3 — Dürüst okuma: sınırlar ve kontroller
+## Slayt 3 — Ama genellenmiyor: kontroller ve sınırlar
 
-**Duyarlılık analizi (sonradan eklendi)**
-- SMS tetikleyicisi emülatördeki klavye uygulaması (Gboard) üzerinden tenor.com trafiği üretiyor. Bu, APK'dan
-  bağımsız bir yapaylık.
-- tenor.com çıkarıldığında:
-  - malware oranı %56,9 → %84,3, p = 2·10⁻⁷. Sağlam.
-  - AUC farkı +0,08, güven aralığı [−0,004; +0,165]. **Sınırda.**
-- Sonuç: tetikleme gözlenen davranışı kesin olarak artırdı. Ayırt ediciliği büyük olasılıkla artırdı, ama bu kanıt
-  zayıf.
+**Sonradan eklenen kontroller**
 
-**Sınırlılıklar**
+| Yalnız-D AUC, eşli | n | v1 → v2(b) | Fark, %95 GA |
+|---|---|---|---|
+| Aşama 1 (ön kayıtlı) | 200 | 0,73 → 0,83 | +0,10 [+0,02; +0,19] |
+| Aşama 1, tenor.com hariç | 200 | 0,73 → 0,81 | +0,08 [−0,00; +0,17] |
+| Aşama 1+2 (tümü) | 491 | 0,78 → 0,80 | +0,02 [−0,03; +0,07] |
+
+- **SMS yapaylığı:** SMS tetikleyicisi emülatördeki klavye uygulaması üzerinden tenor.com trafiği üretiyor. Bu
+  APK'dan bağımsız bir yapaylık; çıkarılınca AUC artışı sınırda kalıyor.
+- **Genellenmiyor:** Tetikleme benign'in skorlarını da artırdı. Tüm veride ayırt edicilik artmadı.
+- **Tablo 6.1 değişmedi:** statik özellikler baskın (F1 ≈ 0,94). Kestirme özellikler çıkarılınca F1 yaklaşık 0,03
+  düşüyor, AUC 0,98'in üstünde kalıyor.
+
+**Okuma:** Tetikleme v1'in kör noktasını kapattı. Ama uyuşmazlık skorlarının ayırt etme gücü genel olarak artmadı.
+
+**Sınırlılıklar:**
 - Başlatıcısı olmayan malware'de (38 koşu) Monkey çalışamadı.
 - Arama kapatma komutu %17 başarısız.
-- Koşu 09:00'da kesildi; aşama 2 eksik ve yalnız betimsel.
-- İki makinede emülatör sürümü farklı. Host testleri fark göstermedi.
-- 15 partial/failed koşu kaldı. Sınıflar arası fark yok (Fisher p = 0,17).
+- Koşu 09:00'da kesildi; 49 APK koşmadı.
+- İki makinede emülatör sürümü farklı.
 
-**Gelecek iş:** SMS'te klavyeyi devre dışı bırakmak; başlatıcısı olmayan uygulamalar için servis ve alıcı
-tetikleme; daha büyük örneklem.
-
-<!-- Tablo 6.1 v2 ve kestirme testi sonuçları gelince, gerekirse slayt 3'e bir satır eklenecek. -->
+**Gelecek iş:** SMS sırasında klavye uygulamasını devre dışı bırakmak; başlatıcısı olmayan uygulamalar için servis
+ve alıcı tetikleme.

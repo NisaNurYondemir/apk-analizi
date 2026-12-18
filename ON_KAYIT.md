@@ -132,3 +132,7 @@ McNemar ile p<0,05 artar VE (ii) yalnız-D AUC farkının (v2(b) − v1) %95 GA'
   - Sonuç görüldükten sonra eklenen (keşifsel, karar kuralını değiştirmez): tenor.com duyarlılık analizi (SMS tetikleyicisinin
     klavye uygulaması üzerinden ürettiği alan D1'den çıkarılarak any-D>0 ve yalnız-D AUC yeniden hesaplandı;
     `results_v2/duyarlilik_tenor.txt`). Whitelist değiştirilmedi.
+  - Sonuç görüldükten sonra eklenen (keşifsel): yalnız-D AUC'nin aşama 2 (n=291) ve aşama 1+2 (n=491) eşli kümelerinde
+    v1 ile v2(b) arasında aynı yöntemle karşılaştırılması (`results_v2/eslesik_genis.txt`). Tablo 6.1 (a)–(f) v2 verisiyle,
+    kestirme testi ve RQ1 Holm/0-0 analizi (`results_v2/analiz/`). Bir yazım hatası düzeltildi: tablo biçimlendirmede
+    `tabulate` yerine yerel fonksiyon kullanıldı; hesaplar değişmedi.

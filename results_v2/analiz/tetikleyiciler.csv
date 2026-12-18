@@ -1,0 +1,10 @@
+trigger,applicable,ok,fail
+accessibility,72,72,0
+notification_listener,49,49,0
+sms_role,59,56,3
+sms1,207,207,0
+sms2,207,207,0
+sms3,207,207,0
+call,207,207,0
+call_end,207,172,35
+broadcasts,207,199,8
