@@ -1,0 +1,4 @@
+source,failed,ok,partial
+benign,11,0,18
+file,0,1,0
+malware,40,2,16

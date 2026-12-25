@@ -1,0 +1,5 @@
+,benign,malware
+net_connection_established,1.0,0.9776119402985075
+net_data_sent,1.0,0.9776119402985075
+net_connection_established_nonwl,0.2202797202797203,0.2873134328358209
+net_data_sent_nonwl,0.2097902097902098,0.2835820895522388

@@ -1,0 +1,2 @@
+cutoff_first_submission,n_train,n_test,n_mal_train,n_mal_test,accuracy,precision,recall,f1
+2024-11-04,388,167,188,81,0.844311377245509,0.9365079365079365,0.7283950617283951,0.8194444444444444

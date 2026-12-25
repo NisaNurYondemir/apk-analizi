@@ -127,10 +127,12 @@ Bu yolda 2,5 GB'lık veri paketinin taşınmasına gerek kalmaz.
 
 | Set | İçerik |
 |---|---|
-| a_static | Yalnız statik özellikler: izinler (ikili), manifest receiver action'ları (ikili), bileşen/DEX/native/assets sayıları, API işaretleri, obfuscation ölçümleri |
-| b_dynamic | Yalnız dinamik ham gözlemler: bellek hit'leri, bellek URL'leri, dinamik alan sayıları, yazılabilir dizinden açılan kod dosyaları, exec bölgeleri, dinamik receiver'lar |
-| c_static+D | Statik özellikler + D1–D5 (ve oranları/alt sayıları) |
-| d_all | Hepsi + ağ özellikleri |
+| a_static | Yalnız statik özellikler: izinler, manifest receiver action'ları, bileşen/DEX/native/assets sayıları, API işaretleri, obfuscation ölçümleri |
+| b_dynamic | Yalnız dinamik ham gözlemler + ağ özellikleri (pcap) |
+| c_static+dyn | a+b doğrudan birleştirme (berat) |
+| d_D_only | Yalnız D1–D5 ve oran/alt sayıları (berat) |
+| e_all | c+d, hepsi (berat) |
+| f_static+D | Ek: statik + D1–D5 |
 
 - İkili özellikler en az 2 APK'da görülüyorsa tutulur (`MIN_DF = 2`). Yalnızca tek bir APK'da görülen bir izin genelleme sağlamaz.
 - **Tüm setler aynı satırlar üzerinde değerlendirilir.** Statik JSON'u olmayan APK'lar modelden çıkarılır ve kaç tane oldukları `REPORT_NUMBERS.md` içindeki `n_excluded_no_static` satırında yazar. Böylece setler arasındaki karşılaştırma adil olur.
@@ -144,9 +146,9 @@ Bu yolda 2,5 GB'lık veri paketinin taşınmasına gerek kalmaz.
 
 **I6 analizleri**
 - **Ablation:** D1…D5 tek tek çıkarılır ve F1 düşüşü ölçülür (`ablation.csv` ve grafiği).
-- **Obfuscated/packed alt küme:** Aynı CV tahminleri kullanılarak bu alt kümede `a_static`, `c_static+D` ve `d_all` setlerinin F1'leri karşılaştırılır. Projenin asıl yenilik iddiasının kanıtı bu tablo.
+- **Obfuscated/packed alt küme:** Aynı CV tahminleri kullanılarak bu alt kümede `a_static`, `c_static+dyn`, `e_all` ve `f_static+D` setlerinin F1'leri karşılaştırılır. Projenin asıl yenilik iddiasının kanıtı bu tablo.
 - **İstatistik:** Malware ve benign D skorları Mann-Whitney U testiyle karşılaştırılır. Ayrıca ortalama ve medyan farkı için bootstrap %95 güven aralığı hesaplanır (10.000 tekrar).
-- **SHAP:** `d_all` üzerinde en iyi model için özet grafik çizilir. D skorlarının tüm özellikler arasındaki sırası `shap_D_rank.csv` dosyasında.
+- **SHAP:** `e_all` üzerinde en iyi model için özet grafik çizilir. D skorlarının tüm özellikler arasındaki sırası `shap_D_rank.csv` dosyasında.
 - **Grafikler:** Aile dağılımı, D skoru dağılımları, bağlantı kuruldu / veri gönderildi oranları.
 
 **Çıktılar (`results\`)**
@@ -176,3 +178,11 @@ Bu yolda 2,5 GB'lık veri paketinin taşınmasına gerek kalmaz.
 - D2'de hash karşılaştırması `run_one.py`'nin hash listesini nereye yazdığına bağlı. Kod `meta.json` içindeki `d2_hashes` alanını ya da `d2_hashes.json` dosyasını arıyor. İkisi de yoksa dosya adıyla karşılaştırıyor (`D2_hash_based=0`).
 - Obfuscation ve packing eşikleri (`short_class_ratio ≥ 0.30` vb.) sezgiseldir. Ham ölçümler JSON'da durur, I6 analizinde eşik değiştirilebilir.
 - Whitelist'teki receiver action'ları (GPU_PROFILER, PROXY_CHANGE vb.) Chromium/WebView'ın kaydettikleridir. Örnek veride 34 uygulamada aynı küme halinde görüldü.
+
+## monkey_impact.py (17 Ara)
+Monkey'in başlatıcıya düşmesinin model hatasına etkisini OOF tahminlerinden ölçer ve yeniden koşmanın F1'e katkısı için iki üst sınır verir.
+`python monkey_impact.py --oof results\oof_predictions.csv --ml monkey_launcher.csv --feat results --out results\monkey`
+
+## RQ2 eşli test ve rapor üretimi (17 Ara)
+- `paired_tests.csv`: aynı seed/fold'da iki kümenin F1 farkı, Nadeau & Bengio (2003) düzeltmeli t-testi (e−c, d−b, c−a, e−a, f−a).
+- `make_report.py`: `rapor\BMT440_Rapor_Sablon.md` şablonundaki `{{...}}` yer tutucularını sonuç dosyalarından doldurur, `BMT440_Rapor.md/.docx` üretir. Final veriyle: `python make_report.py --sablon ..\rapor\BMT440_Rapor_Sablon.md --results results --monkey results\monkey --out ..\rapor\BMT440_Rapor.md`

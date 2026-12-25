@@ -1,0 +1,4 @@
+perm,size_kb,kind,count_per_process
+r-xp,4,anon,1
+rwxp,28,anon,2
+rwxp,72,anon,1

@@ -337,7 +337,7 @@ def plot_distributions(table, out):
         fig.tight_layout(); fig.savefig(fig_name(out, "net_flags_by_class")); plt.close(fig)
 
 
-def shap_analysis(X, y, model_name, out):
+def shap_analysis(X, y, model_name, out, meta=None):
     import matplotlib.pyplot as plt
     import shap
     m = make_model(model_name, SEEDS[0]); m.fit(X, y)
@@ -357,7 +357,44 @@ def shap_analysis(X, y, model_name, out):
     shap.summary_plot(sv, Xs, show=False, max_display=20)
     plt.title(f"SHAP özet ({model_name}, e_all)", fontsize=9)
     plt.tight_layout(); plt.savefig(fig_name(out, "shap_summary"), dpi=150); plt.close()
+    if meta is not None:
+        shap_cases(sv, Xs, y, meta, model_name, out)
     return mean_abs
+
+
+N_CASES = 3   # berat: "en az 3 zararlı örnek için okunabilir vaka açıklaması"
+
+
+def shap_cases(sv, Xs, y, meta, model_name, out):
+    """Örnek bazlı SHAP (RQ4). Vaka seçimi kuralı (elle seçim yok): malware içinde D özelliklerinin
+    toplam pozitif SHAP katkısı en yüksek N_CASES örnek, her aileden en fazla bir tane."""
+    import matplotlib.pyplot as plt
+    dmask = np.array([c.split("_")[0] in D_KEYS for c in Xs.columns])
+    dpos = np.clip(sv[:, dmask], 0, None).sum(1)
+    order = [i for i in np.argsort(-dpos) if y[i] == 1 and dpos[i] > 0]
+    rows, seen = [], set()
+    for i in order:
+        fam = meta.iloc[i]["family"]
+        if fam in seen:
+            continue
+        seen.add(fam)
+        top = np.argsort(-np.abs(sv[i]))[:10]
+        for r, j in enumerate(top, 1):
+            rows.append({"case": len(seen), "sha256": meta.iloc[i]["sha256"], "family": fam,
+                         "package": meta.iloc[i].get("package", ""), "rank": r, "feature": Xs.columns[j],
+                         "value": Xs.iloc[i, j], "shap": sv[i, j], "is_D": bool(dmask[j]),
+                         "D_shap_sum_pos": dpos[i]})
+        fig, ax = plt.subplots(figsize=(6, 3.2), dpi=150)
+        vals = sv[i, top][::-1]
+        labels = [f"{Xs.columns[j]} = {Xs.iloc[i, j]:.3g}" for j in top][::-1]
+        ax.barh(range(len(top)), vals, color=["#c0392b" if v > 0 else "#2e86c1" for v in vals])
+        ax.set_yticks(range(len(top))); ax.set_yticklabels(labels, fontsize=6)
+        ax.axvline(0, color="k", lw=0.5); ax.set_xlabel("SHAP (malware yönüne +)")
+        ax.set_title(f"Vaka {len(seen)}: {fam} ({str(meta.iloc[i]['sha256'])[:12]}), {model_name}", fontsize=8)
+        fig.tight_layout(); fig.savefig(fig_name(out, f"shap_case{len(seen)}")); plt.close(fig)
+        if len(seen) >= N_CASES:
+            break
+    pd.DataFrame(rows).to_csv(os.path.join(out, "shap_cases.csv"), index=False)
 
 
 # =================================================================== ana akış
@@ -459,7 +496,64 @@ def paired_tests(folds_df, out):
 
 
 
+def subset_mask(table, flag):
+    if flag == "tum_veri":
+        return np.ones(len(table), bool)
+    if flag == "any_obf_or_packed":
+        return ((table.flag_obfuscated == 1) | (table.flag_packed == 1)).values
+    if flag == "apkid_any":
+        return ((table.apkid_packed == 1) | (table.apkid_obfuscated == 1)).values
+    return (table[flag] == 1).values
+
+
+def rq3_bootstrap(oof_df, table, flags, model, out, n_boot=2000, pairs=(("e_all", "c_static+dyn"), ("e_all", "a_static"))):
+    """RQ3: RQ2 karşılaştırmasının alt kümelerde tekrarı. ΔF1 = F1(set1) − F1(set2), aynı APK'lar ve
+    aynı OOF tahminleri; %95 GA APK'lar üzerinde eşli bootstrap (Efron 1979), seed'ler ortalaması."""
+    rng = np.random.default_rng(440)
+    rows = []
+    for s1, s2 in pairs:
+        P = {}
+        for sn in (s1, s2):
+            o = oof_df[(oof_df.feature_set == sn) & (oof_df.model == model)]
+            P[sn] = o.pivot_table(index="idx", columns="seed", values="pred").sort_index()
+        idx_all = P[s1].index.intersection(P[s2].index)
+        lab = table.label.values
+        for flag in ["tum_veri"] + list(flags):
+            m = subset_mask(table, flag)
+            ids = np.array([i for i in idx_all if m[i]])
+            if len(ids) < 10 or len(set(lab[ids])) < 2:
+                continue
+            A, B, Y = P[s1].loc[ids].values, P[s2].loc[ids].values, lab[ids][:, None]
+
+            def f1(pred, yy):
+                tp = ((pred == 1) & (yy == 1)).sum(0); fp = ((pred == 1) & (yy == 0)).sum(0)
+                fn = ((pred == 0) & (yy == 1)).sum(0)
+                return np.mean(np.where(2 * tp + fp + fn > 0, 2 * tp / np.maximum(2 * tp + fp + fn, 1), 0))
+            d0 = f1(A, Y) - f1(B, Y)
+            bs = []
+            for _ in range(n_boot):
+                k = rng.integers(0, len(ids), len(ids))
+                bs.append(f1(A[k], Y[k]) - f1(B[k], Y[k]))
+            lo, hi = np.percentile(bs, [2.5, 97.5])
+            rows.append({"set1": s1, "set2": s2, "subset": flag, "n_apk": len(ids), "n_malware": int(Y.sum()),
+                         "f1_set1": f1(A, Y), "f1_set2": f1(B, Y), "dF1": d0, "ci95_low": lo, "ci95_high": hi})
+    df = pd.DataFrame(rows)
+    df.to_csv(os.path.join(out, "rq3_subset_paired.csv"), index=False)
+    return df.to_dict("records")
+
+
+
 def run_models(table, runs, numbers, out, seeds, a):
+    # Kontrol APK'ları (data/meta/controls.txt -> features_D_controls.csv) modele GİRMEZ:
+    # yalnız taban (D3/bellek) çıkarımı ve doğrulama için kullanılır (hocanın 5. maddesi).
+    cpath = os.path.join(out, "features_D_controls.csv")
+    if os.path.exists(cpath):
+        ctrl = set(pd.read_csv(cpath, usecols=["sha256"]).sha256)
+        n0 = len(table)
+        table = table[~table.sha256.isin(ctrl)].reset_index(drop=True)
+        runs = runs[~runs.sha256.isin(ctrl)].reset_index(drop=True)
+        numbers["n_controls_excluded"] = n0 - len(table)
+        numbers["n_controls"] = len(ctrl)
     n_mal, n_ben = int((table.label == 1).sum()), int((table.label == 0).sum())
     numbers.update({"n_ok_runs": len(runs), "n_model_rows": len(table), "n_malware": n_mal, "n_benign": n_ben,
                     "benign_malware_ratio": (n_ben / n_mal) if n_mal else None,
@@ -593,13 +687,14 @@ def run_models(table, runs, numbers, out, seeds, a):
                         "recall_mean": per_seed.recall.mean(), "precision_mean": per_seed.precision.mean()})
     sub = pd.DataFrame(sub)
     sub.to_csv(os.path.join(out, "obfuscated_packed_subset.csv"), index=False)
+    numbers["rq3"] = rq3_bootstrap(oof_df, table, flags, best_model, out)
 
     st = stats_tests(table, out)
 
     if not a.skip_shap:
         log("8/8 SHAP")
         try:
-            shap_analysis(Xall, y, best_model, out)
+            shap_analysis(Xall, y, best_model, out, meta=table[[c for c in ("sha256", "family", "package") if c in table.columns]])
         except Exception as e:
             log(f"SHAP hatası: {e}")
             numbers["shap_error"] = str(e)
@@ -620,7 +715,7 @@ def write_numbers(numbers, out):
          f"Üretim: {numbers.get('generated_at')}  ·  Veri kökü: `{numbers.get('root')}`", ""]
     for k in ("n_ok_runs", "n_model_rows", "n_malware", "n_benign", "benign_malware_ratio",
               "n_groups_malware", "n_groups_benign", "n_excluded_no_static", "scan_capped_share_malware",
-              "scan_capped_share_benign", "counts_reset_method", "counts_ui_driver", "counts_launch",
+              "scan_capped_share_benign", "n_controls", "n_controls_excluded", "counts_reset_method", "counts_ui_driver", "counts_launch",
               "best_model_on_e_all"):
         if k in numbers:
             L.append(f"- **{k}**: {numbers[k]}")
@@ -656,6 +751,12 @@ def write_numbers(numbers, out):
         for r in numbers["stats"]:
             L.append(f"| {r['score']} | {r['median_malware']:.3g} | {r['median_benign']:.3g} | {r['U']:.0f} | "
                      f"{fmt_p(r['p_value'])} | [{r['mean_diff_ci95_low']:.3g}, {r['mean_diff_ci95_high']:.3g}] |")
+    if numbers.get("rq3"):
+        L += ["", "## RQ3 — alt kümelerde eşli ΔF1 (bootstrap %95 GA) — rq3_subset_paired.csv", "",
+              "| Set 1 − Set 2 | Alt küme | n (malware) | F1 set1 | F1 set2 | ΔF1 | %95 GA |", "|---|---|---|---|---|---|---|"]
+        for r in numbers["rq3"]:
+            L.append(f"| {r['set1']} − {r['set2']} | {r['subset']} | {r['n_apk']} ({r['n_malware']}) | {r['f1_set1']:.4f} | "
+                     f"{r['f1_set2']:.4f} | {r['dF1']:+.4f} | [{r['ci95_low']:+.4f}, {r['ci95_high']:+.4f}] |")
     if numbers.get("paired"):
         L += ["", "## Eşli karşılaştırma (RQ2) — paired_tests.csv (Nadeau & Bengio düzeltmeli t-testi)", "",
               "| Model | Set 1 | Set 2 | ΔF1 ort. ± std | Set 1 daha iyi (fold payı) | t | p |", "|---|---|---|---|---|---|---|"]
